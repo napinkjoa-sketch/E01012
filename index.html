@@ -1067,8 +1067,8 @@ var hanok=new THREE.Group(); hanok.visible=false; scene.add(hanok);
   function M(c,map){ return new THREE.MeshLambertMaterial({color:col(c),map:map||null}); }
   function box(w,h,d,c,x,y,z,map,par){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,map)); m.position.set(x,y,z); (par||hanok).add(m); return m; }
   function tex(w,h,fn,rx,ry){ var t=canvasTex(w,h,fn); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); t.anisotropy=4; return t; }
-  function planksT(rx,ry){ return tex(256,256,function(g,w,h){ g.fillStyle='#c99d66'; g.fillRect(0,0,w,h); for(var i=0;i<4;i++){ g.fillStyle=i%2?'rgba(120,76,30,.10)':'rgba(255,230,180,.10)'; g.fillRect(i*64,0,64,h); g.fillStyle='rgba(80,48,18,.55)'; g.fillRect(i*64,0,3,h); } g.fillRect(0,0,w,2); },rx,ry); }
-  function latticeT(rx){ return tex(256,256,function(g,w,h){ g.fillStyle='#f3ecd8'; g.fillRect(0,0,w,h); g.strokeStyle='#6d4a2c'; g.lineWidth=7; g.strokeRect(3,3,w-6,h-6); g.lineWidth=5; for(var i=1;i<4;i++){ g.beginPath(); g.moveTo(i*64,0); g.lineTo(i*64,h); g.stroke(); } for(var j=1;j<4;j++){ g.beginPath(); g.moveTo(0,j*64); g.lineTo(w,j*64); g.stroke(); } },rx,1); }
+  function planksT(rx,ry){ return tex(256,256,function(g,w,h){ g.fillStyle='#d9bd8d'; g.fillRect(0,0,w,h); for(var i=0;i<4;i++){ g.fillStyle=i%2?'rgba(120,76,30,.08)':'rgba(255,240,205,.14)'; g.fillRect(i*64,0,64,h); g.fillStyle='rgba(80,48,18,.55)'; g.fillRect(i*64,0,3,h); } g.fillRect(0,0,w,2); },rx,ry); }
+  function latticeT(rx){ return tex(256,256,function(g,w,h){ g.fillStyle='#f8f3e6'; g.fillRect(0,0,w,h); g.fillStyle='#7b5a3c'; g.fillRect(0,0,w,9); g.fillRect(0,h-9,w,9); g.fillRect(0,0,9,h); g.fillRect(w-9,0,9,h); g.fillRect(0,h/2-4,w,8); for(var i=1;i<8;i++){ g.fillRect(i*32-2.5,0,5,h); } },rx,1); }
   function stoneT(rx){ return tex(256,128,function(g,w,h){ g.fillStyle='#d3ccb9'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(90,84,70,.55)'; g.lineWidth=3; for(var r=0;r<2;r++){ var y=r*64; g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); for(var x=(r?64:0);x<w;x+=128){ g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+64); g.stroke(); } } },rx,1); }
   function tileT(len){ return tex(128,128,function(g,w,h){ g.fillStyle='#43474b'; g.fillRect(0,0,w,h); for(var i=0;i<8;i++){ g.fillStyle=i%2?'#383c40':'#4d5256'; g.fillRect(i*16,0,16,h); g.fillStyle='#2a2d30'; g.fillRect(i*16,0,2,h); } },6,len/6); }
   function plane(w,h,mat,x,y,z,rx,ry){ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat); m.position.set(x,y,z); m.rotation.x=rx||0; m.rotation.y=ry||0; hanok.add(m); return m; }
@@ -1076,23 +1076,33 @@ var hanok=new THREE.Group(); hanok.visible=false; scene.add(hanok);
   hanok.add(new THREE.AmbientLight(0xffffff,.82));
   var sun=new THREE.DirectionalLight(0xfff4e0,.42); sun.position.set(-6,12,8); hanok.add(sun);
 
+  var RISE=2.2, TH=Math.atan(RISE/WX), CL=Math.sqrt(WX*WX+RISE*RISE);
+  function beam(x0,y0,z0,x1,y1,z1,w,h,c){ var dx=x1-x0,dy=y1-y0,dz=z1-z0,l=Math.sqrt(dx*dx+dy*dy+dz*dz); var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),M(c)); m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); m.lookAt(new THREE.Vector3(x1,y1,z1)); hanok.add(m); return m; }
   function interior(a,b,closed){
     var len=b-a, zc=-(a+b)/2;
     plane(2*WX+2,len,M(0xffffff,planksT(4,len/5)),0,FL,zc,-Math.PI/2);
-    plane(2*WX+2,len,M(0x6c4a2f),0,CE,zc,Math.PI/2);
-    for(var z=a+6;z<b;z+=12) box(2*WX+1,.8,.6,0x4b301f,0,CE-.4,-z);
-    for(var x=-9;x<=9;x+=3) box(.34,.34,len,0x593a21,x,CE-.18,zc);
+    /* 천장: 한지빛 맞배 천장 위에 서까래가 물고기 뼈처럼 마루보로 모이고, 둥근 대들보가 가로지릅니다 */
+    [-1,1].forEach(function(s){ var cp=box(CL+.2,.16,len,0xf4efe4,s*WX/2,CE+RISE/2,zc); cp.rotation.z=-s*TH; });
+    for(var zr=a+.4; zr<b-.2; zr+=.95){
+      var ze=Math.min(zr+5.2,b-.2);
+      [-1,1].forEach(function(s){ beam(s*(WX-.2),CE-.12,-zr, s*.45,CE+RISE-.3,-ze, .2,.3,0xcfa874); });
+    }
+    box(.8,.7,len,0x5a3b27,0,CE+RISE-.35,zc);
+    for(var zb2=a+7; zb2<b-2; zb2+=14){
+      var bm=new THREE.Mesh(new THREE.CylinderGeometry(.42,.46,2*WX,14),M(0x5a3b27)); bm.rotation.z=Math.PI/2; bm.position.set(0,CE-.55,-zb2); hanok.add(bm);
+      box(.5,RISE+.3,.5,0x5a3b27,0,CE-.55+(RISE+.3)/2,-zb2);
+    }
     [-1,1].forEach(function(s){
-      box(.7,.55,len,0x4b301f,s*(WX-.4),CE-.5,zc);
+      box(.7,.55,len,0x5a3b27,s*(WX-.4),CE-.5,zc);
       var wl=plane(len,CE-FL,M(0xffffff,latticeT(len/9)),s*WX,(CE+FL)/2,zc,0,-s*Math.PI/2);
-      for(var z2=a+3;z2<b;z2+=14){ cyl(.4,.42,CE-FL,0x7c4128,s*(WX-.5),(CE+FL)/2,-z2); cyl(.58,.62,.4,0x9a958a,s*(WX-.5),FL+.2,-z2); }
+      for(var z2=a+3;z2<b;z2+=14){ cyl(.4,.42,CE-FL,0x5a3b27,s*(WX-.5),(CE+FL)/2,-z2); cyl(.58,.62,.4,0x9a958a,s*(WX-.5),FL+.2,-z2); }
     });
     if(closed){ plane(2*WX,CE-FL,M(0xffffff,latticeT(2.4)),0,(CE+FL)/2,-b); }
   }
   function courtyard(a,b){
     var len=b-a, zc=-(a+b)/2;
-    plane(120,len,M(0xdad3c0),0,FL,zc,-Math.PI/2);
-    for(var z=a+2;z<b;z+=4.4) box(4,.14,3.5,0xaaa597,0,FL+.07,-z);
+    plane(120,len,M(0xd9d6cd),0,FL,zc,-Math.PI/2);
+    for(var z=a+2;z<b;z+=4.4) box(3.6,.14,3.5,0x6e7276,0,FL+.07,-z);
     [-1,1].forEach(function(s){
       box(.9,2.3,len,0xffffff,s*(WX+.3),FL+1.15,zc,stoneT(len/4));
       box(1.5,.5,len,0x3b3e42,s*(WX+.3),FL+2.55,zc);
@@ -1125,7 +1135,7 @@ var hanok=new THREE.Group(); hanok.visible=false; scene.add(hanok);
       var shp=new THREE.Shape(); shp.moveTo(-half,CE); shp.lineTo(half,CE); shp.lineTo(half,ye-.3); shp.lineTo(0,R-.3); shp.lineTo(-half,ye-.3); shp.closePath();
       var gm=new THREE.Mesh(new THREE.ShapeGeometry(shp),M(0xffffff,planksT(6,3))); gm.position.set(0,0,-z); hanok.add(gm);
       var gb=gm.clone(); gb.rotation.y=Math.PI; hanok.add(gb);
-      [-1,1].forEach(function(s){ cyl(.42,.46,CE-FL+.5,0xc08a45,s*(WX-.5),(CE+FL)/2+.25,-z); });
+      [-1,1].forEach(function(s){ cyl(.42,.46,CE-FL+.5,0x5a3b27,s*(WX-.5),(CE+FL)/2+.25,-z); });
       [-1,1].forEach(function(s){ var lv=box(3.6,CE-FL-.9,.18,0xffffff,s*(WX-2.6),(CE+FL)/2-.45,-(z+(i?.9:-.9)),louverT()); });
     });
   }
