@@ -1152,7 +1152,7 @@ function buildWorks(){
   glow.scale.set(wd*2,h*2,1); glow.position.z=-.3; g.add(glow);
   if(w.kind==='painting'){
     var thin=w.frame==='thin'; var fm=thin?.08:(paper?.5:.16); var fr=new THREE.Mesh(new THREE.BoxGeometry(wd+fm,h+fm,.09),new THREE.MeshBasicMaterial({color:col(thin?0xf6f6f2:(paper?0xe3dccd:(whale?0x2a090c:0x0a121a)))}));
-    fr.position.z=-.05; g.add(fr);
+    fr.position.z=-.05; if(!whale) g.add(fr);
     if(paper){
       var box2=function(a,b,c,hex,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),new THREE.MeshBasicMaterial({color:col(hex)})); m.position.z=z; g.add(m); return m; };
       box2(wd+2.1,h+2.1,.14,0x5a3a24,-.24); box2(wd+1.6,h+1.6,.16,0xf1ead8,-.22);
