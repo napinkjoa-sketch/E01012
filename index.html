@@ -572,11 +572,18 @@ var YOUNGJO = [
   {key:'yj5', title:'금강산 금강폭', meta:'32×41.4cm · 한지에 수묵담채 · 2000', kind:'painting', d:128, side:-1, w:[2018,2576]},
   {key:'yj6', title:'향원정 춘색', meta:'132×129.5cm · 한지에 수묵담채 · 1978', priv:true, kind:'painting', d:156, side: 1, w:[2272,2576]}
 ];
+var INSEO = [
+  {key:'is1', title:'작품 1', meta:'회화', kind:'painting', d:20, side:-1, w:[2053,2576]},
+  {key:'is2', title:'작품 2', meta:'회화', kind:'painting', d:48, side: 1, w:[2012,2527]},
+  {key:'is3', title:'작품 3', meta:'회화', kind:'painting', d:76, side:-1, w:[1648,2215]},
+  {key:'is4', title:'작품 4', meta:'회화', kind:'painting', d:104, side: 1, w:[1717,2576]},
+  {key:'is5', title:'작품 5', meta:'회화', kind:'painting', d:132, side:-1, w:[2576,1712]}
+];
 /* 디지털 갤러리 3개. 작가의 작품이 준비되면 works 배열에 추가합니다 (큰 이미지는 img/, 작은 이미지는 th/ 에 같은 이름으로). */
 var GALLERIES = [
   {id:'jiyoon',  artist:'이지윤', theme:'sea', code:'', title:'바닷속에서<br>우주로', works:JIYOON, cover:'th/seed.jpg', intro:'깊은 바다에서 출발해 수면을 지나 우주까지 올라가는 길 위에 이지윤 작가의 작품 14점이 놓여 있습니다.'},
   {id:'youngjo', artist:'이영조', theme:'paper', code:'Y', title:'먹으로 그린<br>우리 강산', works:YOUNGJO, cover:'th/yj3.jpg', intro:'소나무와 바위, 구름 속 산봉우리, 폭포와 고궁의 정자를 먹과 옅은 색으로 그린 이영조 작가의 작품 6점이 한옥의 마당과 마루에 걸려 있습니다.'},
-  {id:'inseo',   artist:'최인서', theme:'sea', code:'I', title:'작품을<br>준비하고 있어요', works:[], intro:'최인서 작가의 디지털 갤러리입니다. 작품은 곧 공개됩니다.'}
+  {id:'inseo',   artist:'최인서', theme:'sea', code:'I', title:'최인서<br>디지털 갤러리', works:INSEO, cover:'th/is1.jpg', intro:'최인서 작가의 회화 작품 5점이 전시되어 있습니다.'}
 ];
 var SLOT_D = [14,34,56,80,104,130,158,188];
 var gIdx = 0, WORKS = [], N = 0, hooks = [];
