@@ -1011,20 +1011,23 @@ try{ (function(){
   var ribMat=new THREE.MeshLambertMaterial({color:col(0xf0d9c8),emissive:col(0x4a2a24)});
   function ribCurve(sc){
     var pts=[], n=34;
-    for(var i=0;i<=n;i++){ var a=-0.34*Math.PI+i/n*(1.68*Math.PI); var ex=Math.cos(a)*(A-.9)*sc, ey=Math.sin(a)*(B-.9)*sc; if(ey<0) ey*=.5; pts.push(new THREE.Vector3(ex,CY+ey,0)); }
+    for(var i=0;i<=n;i++){
+      var a=-0.40*Math.PI+i/n*(1.80*Math.PI), u=Math.abs(2*i/n-1), q=Math.max(0,(u-.7)/.3), ext=2.6*q*q;   /* 끝으로 갈수록 벽 바깥(살 속)으로 파고듭니다 */
+      var ex=Math.cos(a)*(A-.9+ext)*sc, ey=Math.sin(a)*(B-.9+ext*.8)*sc; if(ey<0) ey*=.5; pts.push(new THREE.Vector3(ex,CY+ey,0));
+    }
     return new THREE.CatmullRomCurve3(pts);
   }
   var cv0=ribCurve(1);
-  var tipGeo=new THREE.ConeGeometry(.62,1.9,12);
+  var mndGeo=new THREE.SphereGeometry(1.15,14,10), mndMat=new THREE.MeshLambertMaterial({color:col(0xb42a34),emissive:col(0x3c060c)});
   for(var rz=-6; rz<LEN-10; rz+=7.2){
     var rg=new THREE.TubeGeometry(cv0,40,.5+Math.random()*.12,9,false);
     var rm=new THREE.Mesh(rg,ribMat); rm.position.z=-rz; rm.rotation.z=0; var rsc=.98+Math.random()*.05; rm.scale.set(rsc,rsc,1); whaleG.add(rm);
     whaleRibs.push({m:rm,z:-rz,ph:rz*.31});
-    /* 갈비뼈 끝: 바닥을 향해 뾰족하게 가늘어집니다 */
+    /* 갈비뼈 끝: 붉은 살 속으로 파묻히고, 닿는 자리는 살이 도톰하게 감쌉니다 */
     [0,1].forEach(function(tt){
       var ep=cv0.getPoint(tt), tg=cv0.getTangent(tt); if(tt===0) tg.negate();
-      var tip=new THREE.Mesh(tipGeo,ribMat); tip.position.set(ep.x+tg.x*.8,ep.y+tg.y*.8,-rz);
-      tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tg); whaleG.add(tip);
+      var ex2=ep.x-tg.x*1.5, ey2=ep.y-tg.y*1.5;
+      var md=new THREE.Mesh(mndGeo,mndMat); md.position.set(ex2,ey2+.1,-rz); md.scale.set(1.15,.78,1.7); md.rotation.z=Math.atan2(tg.y,tg.x)-Math.PI/2; whaleG.add(md);
     });
   }
   /* 척추: 아치 한가운데, 천장 중앙을 따라 이어지는 척추뼈 */
