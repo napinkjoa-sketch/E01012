@@ -1,0 +1,1694 @@
+<title>Gallery E01012</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700&display=swap">
+<style>
+/* Layout: MMCA-style white museum site. Sticky header, a full-width dark 3D gallery as the main screen, then the archive grid, then the goods market, then a plain footer. */
+:root{
+  --bg:#ffffff;            /* page ground */
+  --panel:#f1f4f5;         /* image wells, product backdrops */
+  --fg:#101519;            /* text */
+  --muted:#55616a;         /* secondary text */
+  --line:#d8dee2;          /* hairlines */
+  --accent:#0a6577;        /* deep sea teal */
+  --accent-fg:#ffffff;
+  --hero:#050d16;          /* gallery night */
+  --hero-fg:#e9f2f5;
+  --hero-muted:#93aab6;
+  --hero-aqua:#7fe3f0;
+  --hero-glass:rgba(5,13,22,.66);
+  --hero-line:rgba(190,235,245,.24);
+  --serif:"Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",serif;
+  --sans:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1115;--panel:#151c22;--fg:#e8edf0;--muted:#9aa6af;--line:#28323a;--accent:#7fe3f0;--accent-fg:#04202a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1115;--panel:#151c22;--fg:#e8edf0;--muted:#9aa6af;--line:#28323a;--accent:#7fe3f0;--accent-fg:#04202a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Header */
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:8px 32px;flex-wrap:wrap;min-height:64px;padding-block:8px}
+.mark{display:flex;flex-direction:column;text-decoration:none;line-height:1.15}
+.mark b{font-weight:600;font-size:24px;letter-spacing:-.01em}
+.mark span{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+#nav{display:flex;gap:4px;margin-left:auto;order:2}
+#nav a{padding:10px 14px;text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+#nav a:hover,#nav a.cur{border-bottom-color:var(--fg)}
+#cartBtn{order:3;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:transparent;font-size:14px;display:flex;align-items:center;gap:8px}
+#cartBtn:hover{border-color:var(--fg)}
+#cartN{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--fg);color:var(--bg);font-size:12px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  #top .wrap{gap:0 12px}
+  .mark{flex:1}
+  #cartBtn{order:2}
+  #nav{order:3;flex:1 1 100%;margin-left:-14px;overflow-x:auto}
+}
+
+/* Hero: the 3D gallery */
+#gallery{position:relative;height:86vh;height:clamp(560px,86svh,860px);background:var(--hero);color:var(--hero-fg);overflow:hidden;scroll-margin-top:64px}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:default}
+#gallery.in #gl{touch-action:none;cursor:grab}
+#gl.drag{cursor:grabbing}
+#gl.hit{cursor:pointer}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .9s ease .2s}
+#gallery.in #hud{opacity:1}
+#hudTop{position:absolute;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--hero-muted)}
+.meter{text-align:right;font-variant-numeric:tabular-nums}
+.meter strong{display:block;font-weight:500;font-size:19px}
+.meter span{font-size:12px;color:var(--hero-muted);letter-spacing:.08em}
+#card{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:96px;width:min(380px,calc(100% - 40px));padding:16px 18px;background:var(--hero-glass);border:1px solid var(--hero-line);border-radius:4px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+#card.on{opacity:1;transform:none;pointer-events:auto}
+#card h2{margin:0;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.3;text-wrap:balance}
+#card .sub{margin:2px 0 0;font-size:13px;color:var(--hero-aqua)}
+#card .meta{margin:8px 0 0;font-size:12.5px;color:var(--hero-muted)}
+#card .open{margin-top:12px;padding:8px 14px;border:1px solid var(--hero-line);border-radius:3px;background:transparent;font-size:13px}
+#card .open:hover{background:rgba(127,227,240,.12);border-color:var(--hero-aqua)}
+#bar{position:absolute;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:16px;display:flex;gap:14px;align-items:center;pointer-events:auto}
+.ctl{display:flex;gap:8px;flex:none}
+.hb{min-width:44px;height:44px;padding:0 14px;border:1px solid var(--hero-line);border-radius:3px;background:var(--hero-glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;color:var(--hero-fg)}
+.hb:hover{border-color:var(--hero-aqua);background:rgba(127,227,240,.12)}
+.hb[aria-pressed="true"]{background:var(--hero-aqua);border-color:var(--hero-aqua);color:#04202a}
+#rail{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:flex-end;padding-bottom:12px}
+#rail .seg{position:relative;height:100%;border:0;background:none;padding:0 0 10px;text-align:left;font-size:11px;letter-spacing:.06em;color:var(--hero-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:flex-end}
+#rail .seg::after{content:"";position:absolute;left:0;right:3px;bottom:0;height:3px;border-radius:2px;background:var(--tint);opacity:.45}
+#rail .seg.cur{color:var(--hero-fg)}
+#rail .seg.cur::after{opacity:1}
+#mk{position:absolute;bottom:6px;width:2px;height:16px;margin-left:-1px;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.7);pointer-events:none}
+#rail .dot{position:absolute;bottom:3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;border:0;padding:0;background:var(--hero-fg);opacity:.8}
+#rail .dot::after{content:"";position:absolute;inset:-12px}
+#rail .dot:hover{opacity:1;transform:scale(1.35)}
+#hint{position:absolute;left:0;right:0;bottom:80px;text-align:center;font-size:12.5px;letter-spacing:.06em;opacity:0;transition:opacity .6s ease;padding:0 20px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#hint.on{opacity:.85}
+#intro{position:absolute;inset:0;z-index:10;display:flex;align-items:flex-end;padding-block:24px 36px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));background:linear-gradient(to top,rgba(3,9,16,.92) 0%,rgba(3,9,16,.5) 48%,rgba(3,9,16,.1) 100%);transition:opacity .9s ease,visibility .9s}
+#gallery.in #intro{opacity:0;visibility:hidden;pointer-events:none}
+.intro-in{width:min(1280px,100%);margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px}
+.intro-txt{flex:1 1 440px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--hero-aqua)}
+#intro h1{margin:12px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,84px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+#intro p{margin:14px 0 0;max-width:46ch;color:#c4d6dd;font-size:15.5px}
+.enter{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:22px}
+#go{height:50px;padding:0 28px;border:0;border-radius:3px;background:var(--hero-aqua);color:#04202a;font-weight:600;font-size:16px}
+#go:hover{background:#a6eff8}
+.skip{color:var(--hero-fg);font-size:14px;text-underline-offset:4px}
+#prog{font-size:12.5px;color:var(--hero-muted);font-variant-numeric:tabular-nums}
+.keys{margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--hero-line);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;font-size:12.5px;color:var(--hero-muted);max-width:760px}
+.keys dt{color:var(--hero-fg);font-weight:500;margin-bottom:1px}
+.keys dd{margin:0}
+/* 갤러리 선택: 화면 오른쪽 가장자리에 세로로 붙은 폴더 라벨 */
+#intro{padding-right:max(58px,calc(env(safe-area-inset-right,0px) + 46px))}
+.ftabs{position:absolute;right:env(safe-area-inset-right,0px);top:96px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ft{writing-mode:vertical-rl;padding:16px 10px 12px;border:1px solid var(--hero-line);border-right:0;border-radius:9px 0 0 9px;background:rgba(7,18,29,.88);color:var(--hero-muted);font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.28em;line-height:1;cursor:pointer;transition:background .25s,color .25s,padding .25s}
+.ft:hover{color:var(--hero-fg);border-color:var(--hero-aqua)}
+.ft[aria-checked="true"]{background:var(--hero-aqua);border-color:var(--hero-aqua);color:#04202a;padding-left:18px}
+#gallery.nogl .ftabs{top:12px}
+/* 이영조 갤러리: 흰 배경의 동양화 전시실. 화면 위 글자와 버튼은 먹색과 남색으로 바꿉니다 */
+#gallery.paper{--hero:#f6f5f1;--hero-fg:#1d1f22;--hero-muted:#5d636a;--hero-aqua:#1f2d6b;--hero-glass:rgba(248,247,243,.88);--hero-line:rgba(30,30,30,.2)}
+#gallery.paper #intro{background:linear-gradient(to top,rgba(246,245,241,.97) 0%,rgba(246,245,241,.72) 50%,rgba(246,245,241,.1) 100%)}
+#gallery.paper #intro p{color:#3b3d40}
+#gallery.paper #go,#gallery.paper .hb[aria-pressed="true"]{color:#fff}
+#gallery.paper .ft[aria-checked="true"]{background:rgba(248,247,243,.96);color:var(--hero-aqua);border:2px solid var(--hero-aqua);border-right:0}
+#gallery.paper #go:hover{background:#16214d}
+#gallery.paper .ft{background:rgba(248,247,243,.94)}
+#gallery.paper .hb:hover,#gallery.paper #card .open:hover{background:rgba(31,45,107,.1)}
+#gallery.paper #mk{background:#1d1f22;box-shadow:0 0 8px 1px rgba(0,0,0,.25)}
+#gallery.paper #hint{text-shadow:0 1px 8px rgba(255,255,255,.9)}
+@media (max-width:640px){
+  .keys{display:none}
+  .ft{font-size:14px;padding:14px 8px 10px}
+  #intro p{font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){.ft{transition:none}}
+#nogl{display:none;position:absolute;inset:0;z-index:12;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--hero)}
+#gallery.nogl #nogl{display:flex}
+#gallery.nogl #intro,#gallery.nogl #hud{display:none}
+#nogl div{max-width:42ch}
+#nogl a{color:var(--hero-aqua)}
+@media (max-width:640px){
+  #bar{flex-wrap:wrap;gap:10px}
+  #rail{order:-1;flex:1 1 100%}
+  #rail .seg{font-size:0}
+  #card{bottom:122px}
+  #hint{bottom:112px}
+  .meter strong{font-size:16px}
+  #gallery{height:clamp(700px,92svh,880px)}
+}
+
+/* Sections */
+section.page{padding-block:72px 24px;scroll-margin-top:64px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:16px;border-bottom:2px solid var(--fg)}
+.sh h2{margin:0;font-size:clamp(26px,4vw,34px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.sh p{margin:6px 0 0;color:var(--muted);max-width:56ch}
+.count{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;padding-top:16px}
+#mEmpty{grid-column:1/-1;padding:32px 0;color:var(--muted);margin:0}
+
+/* Archive */
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:16px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:transparent;font-size:14px}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.field{display:flex;gap:8px;align-items:center;margin-left:auto}
+.field input,.field select{height:36px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:var(--bg);min-width:0}
+.field input{width:200px;max-width:100%}
+@media (max-width:640px){.field{margin-left:0;flex:1 1 100%}.field input{flex:1;width:auto}}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:36px 24px;padding-block:28px}
+.work{min-width:0}
+.work .im{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:var(--panel);position:relative;overflow:hidden}
+.work .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .35s ease}
+.work .im:hover img{transform:scale(1.03)}
+.pc{display:inline-block;margin-left:.6em;padding:.2em .5em;border:.12em solid #d4222a;border-radius:.25em;color:#d4222a;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo','Nanum Gothic',sans-serif;font-weight:900;font-size:.55em;letter-spacing:.02em;line-height:1;white-space:nowrap;vertical-align:middle}
+.work .vb{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:14px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;letter-spacing:.04em}
+.work .no{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.work h3{margin:2px 0 0;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.35;text-wrap:balance}
+.work .sub{margin:0;font-size:13px;color:var(--accent)}
+.work .meta{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.work .acts{margin-top:8px;display:flex;gap:14px;font-size:13px}
+.lk{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.lk:hover{color:var(--accent)}
+#empty{padding:48px 0;color:var(--muted)}
+
+/* Market */
+.note{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:3px;font-size:13.5px;color:var(--muted);background:var(--panel)}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-block:20px}
+.pick > b{font-size:14px;font-weight:600}
+#thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px;max-width:100%}
+#thumbs button{flex:none;width:56px;height:56px;padding:0;border:1px solid var(--line);background:var(--panel);position:relative;border-radius:2px}
+#thumbs button img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
+#thumbs button[aria-checked="true"]{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+#picked{font-family:var(--serif);font-weight:700}
+#prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:36px 24px;padding-block:8px 8px}
+.prod{min-width:0;display:flex;flex-direction:column}
+.pimg{aspect-ratio:1;background:var(--panel);display:grid;place-items:center;overflow:hidden;position:relative}
+.m{position:relative}
+.m i{display:block;background-repeat:no-repeat;background-position:center}
+.m-print{width:58%;aspect-ratio:3/4;background:#fff;padding:7%;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.m-print i{width:100%;height:100%;background-size:contain}
+.m-print.land{width:76%;aspect-ratio:4/3}
+.m-canvas.land{width:76%;aspect-ratio:5/4}
+.m-video{width:80%;aspect-ratio:16/10;background:#0f1417;box-shadow:0 10px 26px rgba(0,0,0,.3);overflow:hidden}
+.m-video i{position:absolute;inset:0;background-size:cover;background-position:center}
+.m-video s{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff}
+.m-video s::after{content:"";position:absolute;left:38%;top:26%;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.m-video::after{content:"MP4";position:absolute;right:6px;bottom:6px;padding:2px 6px;background:rgba(0,0,0,.65);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+.m-key{width:46%;aspect-ratio:1/1.5}
+.m-key u{position:absolute;left:50%;top:0;width:22%;aspect-ratio:1;margin-left:-11%;border:4px solid #a9afb5;border-radius:50%}
+.m-key b{position:absolute;left:50%;top:19%;width:3px;height:13%;margin-left:-1.5px;background:#a9afb5}
+.m-key i{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:46%;background-size:cover;background-position:center;border:6px solid #fff;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.m-post{width:60%;aspect-ratio:3/2}
+.m-post b{position:absolute;inset:0;background:#fff;padding:5%;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.m-post b i{width:100%;height:100%;background-size:contain}
+.m-post b:nth-child(1){transform:translate(-12%,-10%) rotate(-7deg)}
+.m-post b:nth-child(2){transform:translate(10%,8%) rotate(5deg)}
+.m-post b:nth-child(3){transform:rotate(-1deg)}
+.m-tote{width:58%;aspect-ratio:1/1.1;margin-top:18%}
+.m-tote u{position:absolute;left:24%;right:24%;top:-30%;height:34%;border:6px solid #b7b1a4;border-bottom:0;border-radius:999px 999px 0 0}
+.m-tote div{position:absolute;inset:0;background:#dcd8cf;box-shadow:0 8px 20px rgba(0,0,0,.18);display:grid;place-items:center}
+.m-tote div i{width:66%;height:66%;background-size:contain}
+.m-case{width:36%;aspect-ratio:9/18.5;border-radius:14% / 7%;background:#10161b;padding:3%;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.m-case i{width:100%;height:100%;border-radius:11% / 5.5%;background-size:cover}
+.m-case s{position:absolute;left:9%;top:4%;width:30%;aspect-ratio:1;border-radius:22%;background:#10161b;border:2px solid rgba(255,255,255,.25)}
+.m-stk{width:72%;aspect-ratio:1}
+.m-stk i{position:absolute;border-radius:50%;background-size:cover;border:5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.m-stk i:nth-child(1){width:52%;height:52%;left:2%;top:4%;transform:rotate(-8deg)}
+.m-stk i:nth-child(2){width:44%;height:44%;right:2%;top:14%;transform:rotate(10deg);background-position:20% 30%}
+.m-stk i:nth-child(3){width:40%;height:40%;left:30%;bottom:2%;transform:rotate(4deg);background-position:80% 70%}
+.m-canvas{width:60%;aspect-ratio:4/5;background:#0f1417;padding:5%;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.m-canvas.thin{padding:2.5%;background:#fff}
+.m-canvas i{width:100%;height:100%;background-size:contain;background-color:#1c2328}
+.prod h3{margin:14px 0 0;font-size:16px;font-weight:600}
+.prod p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.prod .pr{margin-top:8px;font-variant-numeric:tabular-nums;font-weight:500}
+.add{margin-top:12px;height:42px;border:1px solid var(--fg);border-radius:3px;background:var(--fg);color:var(--bg);font-weight:500}
+.add:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+
+
+/* 놀이마당 */
+#workshop{--wpaper:#fbfaf6}
+.ws-btn{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:13.5px}
+.ws-btn:hover:not(:disabled){border-color:var(--fg)}
+.ws-btn:disabled{opacity:.4;cursor:default}
+.pl-wrap{padding-top:24px;max-width:1100px}
+.pl-stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0c1115;line-height:0}
+#pl-cv{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+#cl-cv{display:block;width:100%;cursor:crosshair;touch-action:manipulation}
+#sk-cv{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.sk-amp{display:flex;align-items:center;gap:8px;font-family:var(--ui,inherit)}
+.sk-amp input{accent-color:var(--accent)}
+#pr-cv{display:block;width:100%;touch-action:manipulation}
+.pr-acts{display:flex;gap:8px;flex-wrap:wrap}
+#bb-cv{display:block;width:100%;cursor:grab;touch-action:none}
+.pl-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:rgba(10,12,16,.72);color:#fff;font-size:14px;line-height:1.4;pointer-events:none;transition:opacity .4s}
+.pl-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 2px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.ws-games{display:flex;gap:8px;flex-wrap:wrap;padding-top:20px;border-bottom:1px solid var(--line)}
+.ws-gt{height:42px;padding:0 18px;border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;background:transparent;font-size:14.5px;color:var(--muted)}
+.ws-gt[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+.ws-gdesc{margin:16px 0 0;color:var(--muted);font-size:14px}
+.ws-gdesc b{color:var(--fg)}
+
+/* Footer */
+footer{margin-top:88px;border-top:1px solid var(--line);background:var(--panel)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px 40px;padding-block:40px 48px}
+footer h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .big{font-weight:600;font-size:18px}
+footer small{display:block;color:var(--muted);margin-top:8px;max-width:44ch}
+@media (max-width:640px){footer .wrap{grid-template-columns:1fr}}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(2,6,12,.95);color:#e9f2f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(56px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%;min-height:0}
+#lb img,#lb video{display:block;max-width:100%;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px);object-fit:contain;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+#lb figcaption{text-align:center;max-width:70ch}
+#lb h3{margin:0;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.35;text-wrap:balance}
+#lb figcaption p{margin:3px 0 0;font-size:13px;color:#93aab6}
+#lb .buy{margin-top:10px;height:40px;padding:0 18px;border:1px solid rgba(190,235,245,.4);border-radius:3px;background:transparent;color:#e9f2f5;font-size:14px}
+#lb .buy:hover{background:rgba(127,227,240,.14);border-color:#7fe3f0}
+#lb .x,#lb .nav{position:absolute;width:48px;height:48px;border:1px solid rgba(190,235,245,.3);border-radius:50%;background:rgba(5,13,22,.7);color:#e9f2f5;font-size:22px;line-height:1;display:grid;place-items:center}
+#lb .x:hover,#lb .nav:hover{border-color:#7fe3f0;background:rgba(127,227,240,.14)}
+#lb .x{top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+#lb .nav.prev{left:max(12px,env(safe-area-inset-left,0px));top:50%;margin-top:-24px}
+#lb .nav.next{right:max(12px,env(safe-area-inset-right,0px));top:50%;margin-top:-24px}
+@media (max-width:640px){#lb .nav{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin-top:0}}
+
+/* Cart */
+#shade{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45)}
+#cart{position:fixed;top:0;right:0;bottom:0;z-index:75;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#cart header{display:flex;align-items:center;justify-content:space-between;padding:16px max(20px,env(safe-area-inset-right,0px)) 16px 20px;border-bottom:1px solid var(--line)}
+#cart header h2{margin:0;font-size:18px;font-weight:600}
+#cart .xx{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:20px;line-height:1}
+#items{flex:1;overflow:auto;padding:8px max(20px,env(safe-area-inset-right,0px)) 8px 20px;margin:0;list-style:none}
+#items li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+#items .ph{grid-row:span 2;width:64px;height:64px;background:var(--panel);position:relative}
+#items .ph img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
+#items b{font-weight:500;font-size:14.5px}
+#items small{display:block;color:var(--muted);font-size:12.5px}
+#items .lp{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:3px;margin-top:4px}
+.qty button{width:30px;height:30px;border:0;background:transparent}
+.qty span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+#cartEmpty{padding:40px 20px;color:var(--muted)}
+#cartFoot{padding:16px max(20px,env(safe-area-inset-right,0px)) 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+#cartFoot .tot{display:flex;justify-content:space-between;font-weight:600;font-variant-numeric:tabular-nums}
+#cartFoot p{margin:0;font-size:12.5px;color:var(--muted)}
+#order{height:46px;border:0;border-radius:3px;background:var(--panel);color:var(--muted);font-weight:500}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;padding:10px 16px;background:var(--fg);color:var(--bg);border-radius:3px;font-size:14px;max-width:calc(100% - 32px)}
+
+@media (prefers-reduced-motion:reduce){#hud,#intro,#card,#hint,.work .im img{transition:none}}
+</style>
+
+<header id="top">
+  <div class="wrap">
+    <a class="mark" href="#gallery"><b>Gallery E01012</b></a>
+    <nav id="nav" aria-label="주 메뉴">
+      <a href="#gallery" class="cur">3D 갤러리</a>
+      <a href="#archive">아카이브</a>
+      <a href="#market">마켓</a>
+      <a href="#workshop">놀이마당</a>
+    </nav>
+    <button id="cartBtn" type="button" aria-label="장바구니 열기">장바구니 <span id="cartN">0</span></button>
+  </div>
+</header>
+
+<main>
+<section id="gallery" aria-label="3D 디지털 갤러리">
+  <canvas id="gl" aria-label="바다에서 우주로 이어지는 3D 갤러리"></canvas>
+
+  <div id="hud">
+    <div id="hudTop">
+      <div class="tag" id="hudTag">3D 디지털 갤러리</div>
+      <div class="meter"><strong id="depth">수심 77 m</strong><span id="zone">깊은 바다</span></div>
+    </div>
+    <div id="card" aria-live="polite">
+      <h2 id="cTitle"></h2>
+      <p class="sub" id="cSub"></p>
+      <p class="meta" id="cMeta"></p>
+      <button class="open" id="cOpen" type="button">크게 보기</button>
+    </div>
+    <div id="hint">스크롤 · 방향키 ↑ ↓ · 화면을 위로 쓸어 올리면 앞으로 갑니다</div>
+    <div id="bar">
+      <div class="ctl">
+        <button class="hb" id="prev" type="button" aria-label="이전 작품">‹</button>
+        <button class="hb" id="next" type="button" aria-label="다음 작품">›</button>
+        <button class="hb" id="tour" type="button" aria-pressed="false">자동 관람</button>
+        <button class="hb" id="leave" type="button">갤러리 선택</button>
+      </div>
+      <div id="rail" role="group" aria-label="공간 구역"></div>
+    </div>
+  </div>
+
+  <div id="intro">
+    <div class="intro-in">
+      <div class="intro-txt">
+      <div class="eyebrow" id="introEy">Gallery E01012</div>
+      <h1 id="introH">바닷속에서<br>우주로</h1>
+      <p id="introP">깊은 바다에서 출발해 수면을 지나 우주까지 올라가는 길 위에 이지윤 작가의 작품 14점이 놓여 있습니다.</p>
+      <div class="enter">
+        <button id="go" type="button">입장하기</button>
+        <a class="skip" href="#archive">작품 아카이브로 바로 가기</a>
+        <span id="prog">작품 불러오는 중 0/14</span>
+      </div>
+      <dl class="keys">
+        <div><dt>앞으로 · 뒤로</dt><dd>마우스 휠, ↑ ↓ 키, 화면 쓸어 올리기</dd></div>
+        <div><dt>둘러보기</dt><dd>마우스나 손가락으로 드래그</dd></div>
+        <div><dt>작품 보기</dt><dd>작품을 누르면 크게 열립니다</dd></div>
+        <div><dt>갤러리 바꾸기</dt><dd>Esc 키나 갤러리 선택 버튼으로 이 화면에 돌아옵니다. 끝까지 가면 페이지가 이어서 스크롤됩니다</dd></div>
+      </dl>
+      </div>
+    </div>
+  </div>
+
+  <div id="nogl"><div>이 환경에서는 3D 공간을 표시할 수 없습니다.<br><a href="#archive">작품 아카이브</a>에서 모든 작품을 볼 수 있습니다.</div></div>
+
+  <div class="ftabs" id="ftabs" role="radiogroup" aria-label="디지털 갤러리 선택"></div>
+</section>
+
+<section id="archive" class="page" aria-labelledby="archiveH">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <h2 id="archiveH">작품 아카이브</h2>
+        <p>회화와 3D VR Painting을 한곳에 모았습니다. 작품을 누르면 크게 볼 수 있고, 마음에 드는 작품은 굿즈로 만나볼 수 있습니다.</p>
+      </div>
+      <div class="count" id="acount"></div>
+    </div>
+    <div class="gtabs" id="gtabA" role="group" aria-label="갤러리 선택"></div>
+    <div class="tools">
+      <div class="chips" role="group" aria-label="작품 종류">
+        <button class="chip" type="button" data-k="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-k="painting" aria-pressed="false">회화</button>
+        <button class="chip" type="button" data-k="digital" aria-pressed="false">3D VR Painting</button>
+      </div>
+      <div class="field">
+        <label class="vh" for="q">작품 검색</label>
+        <input id="q" type="search" placeholder="제목으로 검색">
+        <label class="vh" for="sort">정렬</label>
+        <select id="sort">
+          <option value="path">갤러리 동선 순</option>
+          <option value="title">제목 가나다 순</option>
+        </select>
+      </div>
+    </div>
+    <div id="grid"></div>
+    <div id="empty" hidden>조건에 맞는 작품이 없습니다. 검색어를 지우거나 종류를 바꿔 보세요.</div>
+  </div>
+</section>
+
+<section id="market" class="page" aria-labelledby="marketH">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <h2 id="marketH">마켓</h2>
+        <p>작품을 입힌 굿즈입니다. 작품을 고르면 모든 상품이 그 작품으로 바뀝니다.</p>
+      </div>
+      <div class="count" id="mcount"></div>
+    </div>
+    <div class="gtabs" id="gtabM" role="group" aria-label="갤러리 선택"></div>
+    <p class="note">상품 구성과 가격은 예시입니다. 결제 서비스가 연결되기 전이라 장바구니 담기까지만 동작하고, 실제 주문은 접수되지 않습니다.</p>
+    <div class="pick">
+      <b id="pickL">작품 선택</b>
+      <div id="thumbs" role="radiogroup" aria-labelledby="pickL"></div>
+      <span id="picked"></span>
+    </div>
+    <div id="prods"></div>
+  </div>
+</section>
+<section id="workshop" class="page" aria-labelledby="workshopH">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <h2 id="workshopH">놀이마당</h2>
+        <p>보고 사는 것에서 한 걸음 더, 직접 해보는 놀이 코너입니다.</p>
+      </div>
+    </div>
+    <div class="ws-games" role="tablist" aria-label="놀이마당 게임"><button class="ws-gt" role="tab" aria-selected="true" type="button" data-g="pulse">우주의 박동</button><button class="ws-gt" role="tab" aria-selected="false" type="button" data-g="bubble">물방울 소용돌이</button><button class="ws-gt" role="tab" aria-selected="false" type="button" data-g="prime">소수 별</button><button class="ws-gt" role="tab" aria-selected="false" type="button" data-g="tremor">흔들리는 육각형</button><button class="ws-gt" role="tab" aria-selected="false" type="button" data-g="clover">네잎클로버 찾기</button></div>
+    <p class="ws-gdesc"><b>우주의 박동</b> · 작품 속 육각형 한 칸을 눌러 보세요. 박동이 동심원처럼 번져 나가며 옆 칸들이 차례로 물결칩니다.</p>
+    <div id="gm-pulse">
+      <div class="pl-wrap">
+        <div class="pl-stage"><canvas id="pl-cv" tabindex="0" aria-label="우주의 박동: 육각형 칸을 누르면 파동이 퍼집니다"></canvas><div class="pl-hint" id="pl-hint">육각형을 눌러 보세요</div></div>
+        <div class="pl-bar"><span id="pl-count">0번의 박동</span><span>여러 칸을 연달아 누르면 파동이 겹쳐요</span></div>
+      </div>
+    </div>
+    <div id="gm-bubble" hidden>
+      <div class="pl-wrap">
+        <div class="pl-stage"><canvas id="bb-cv" aria-label="물방울 소용돌이: 동그라미 위에서 마우스를 돌리면 작품이 회전하며 물방울을 뿜습니다"></canvas><div class="pl-hint" id="bb-hint">세포핵을 돌려보세요</div></div>
+        <div class="pl-bar"><span id="bb-count">물방울 0개</span><button class="ws-btn" id="bb-spin" type="button">↻ 휘저어 보기</button></div>
+      </div>
+    </div>
+    <div id="gm-prime" hidden>
+      <div class="pl-wrap">
+        <div class="pl-stage"><canvas id="pr-cv" aria-label="소수 별: 떠오르는 물방울을 터뜨리면 소수가 그림에 찍힙니다"></canvas><div class="pl-hint" id="pr-hint">떠오르는 물방울을 눌러 터뜨려 보세요</div></div>
+        <div class="pl-bar"><span id="pr-count">찾은 소수 0개</span><span class="pr-acts"><button class="ws-btn" id="pr-save" type="button">저장하기</button><button class="ws-btn" id="pr-reset" type="button">다시 시작</button></span></div>
+      </div>
+    </div>
+    <div id="gm-tremor" hidden>
+      <div class="pl-wrap">
+        <div class="pl-stage"><canvas id="sk-cv" aria-label="흔들리는 육각형: 모든 육각형이 흔들리고, 누르면 파동이 번집니다"></canvas><div class="pl-hint" id="sk-hint">마우스를 움직이거나 눌러 보세요</div></div>
+        <div class="pl-bar"><span id="sk-count">흔든 횟수 0</span><label class="sk-amp">흔들림 세기 <input id="sk-amp" type="range" min="0.3" max="2.5" step="0.1" value="1"></label></div>
+      </div>
+    </div>
+    <div id="gm-clover" hidden>
+      <div class="pl-wrap">
+        <div class="pl-stage"><canvas id="cl-cv" aria-label="네잎클로버 찾기: 수많은 클로버 사이에 숨은 네잎클로버를 눌러 찾습니다"></canvas><div class="pl-hint" id="cl-hint">네잎클로버가 숨어 있어요</div></div>
+        <div class="pl-bar"><span id="cl-count">찾은 네잎클로버 0 / 15</span><span class="pr-acts"><button class="ws-btn" id="cl-hintbtn" type="button">힌트 보기</button><button class="ws-btn" id="cl-reset" type="button">다시 시작</button></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="big">Gallery E01012</div>
+      <small>이지윤 작가의 회화와 3D VR Painting을 소개하는 온라인 갤러리입니다. 작품 이미지의 저작권은 작가에게 있습니다.</small>
+    </div>
+    <div>
+      <h4>둘러보기</h4>
+      <ul>
+        <li><a href="#gallery">3D 갤러리</a></li>
+        <li><a href="#archive">작품 아카이브</a></li>
+        <li><a href="#market">마켓</a></li>
+        <li><a href="#workshop">놀이마당</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>갤러리 정보</h4>
+      <ul>
+        <li>온라인 상시 관람</li>
+        <li>입장 무료</li>
+        <li>© 2026 Gallery E01012</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="작품 크게 보기">
+  <button class="x" id="lbX" type="button" aria-label="닫기">×</button>
+  <button class="nav prev" id="lbP" type="button" aria-label="이전 작품">‹</button>
+  <button class="nav next" id="lbN" type="button" aria-label="다음 작품">›</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <video id="lbVid" controls playsinline preload="metadata" hidden></video>
+    <figcaption><h3 id="lbT"></h3><p id="lbM"></p><button class="buy" id="lbBuy" type="button">이 작품 굿즈 보기</button></figcaption>
+  </figure>
+</div>
+
+<div id="shade" hidden></div>
+<aside id="cart" hidden aria-label="장바구니">
+  <header><h2>장바구니</h2><button class="xx" id="cartX" type="button" aria-label="장바구니 닫기">×</button></header>
+  <div id="cartEmpty">담은 상품이 없습니다. 마켓에서 마음에 드는 굿즈를 담아 보세요.</div>
+  <ul id="items"></ul>
+  <div id="cartFoot">
+    <div class="tot"><span>합계</span><span id="total">0원</span></div>
+    <p>결제 서비스 연결 전이라 주문은 아직 접수되지 않습니다.</p>
+    <button id="order" type="button" disabled>주문하기 (준비 중)</button>
+  </div>
+</aside>
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- Data (edit titles, meta and prices here) ---------- */
+var K = 0.24, D = 246, SURF = 86, STOP = 7.2;
+var SEA_ZONES = [
+  {name:'깊은 바다',     from:0,   to:36,  tint:0x2f8fb8},
+  {name:'빛이 닿는 바다', from:36,  to:84,  tint:0x5fd0e0},
+  {name:'수면과 하늘',   from:84,  to:128, tint:0xcfe9ff},
+  {name:'우주의 입구',   from:128, to:170, tint:0xb58cff},
+  {name:'은하 너머',     from:170, to:246, tint:0xff9a5c}
+];
+var PAPER_ZONES = [{name:'앞마당', from:0, to:30, tint:0x7d8a6e},{name:'사랑채', from:30, to:88, tint:0x9a6b3f},{name:'뒷마당', from:88, to:114, tint:0x7d8a6e},{name:'대청마루', from:114, to:200, tint:0x9a6b3f}];
+var ZONES = SEA_ZONES;
+var JIYOON = [
+  {key:'num',     title:'번영',                meta:'8호 · Acrylic on canvas · 2018', kind:'painting', d:14,  side:-1, w:[1800,1785]},
+  {key:'breath',  title:'생명의 숨',                         meta:'회화',                           kind:'painting', d:27,  side: 1, w:[1800,1332]},
+  {key:'seed',    title:'생명의 씨앗',                       meta:'회화 · 2019',                    kind:'painting', d:46,  side:-1, w:[1800,1509]},
+  {key:'dream',   title:'꿈꾸는 씨앗',          sub:'White', meta:'회화',                           kind:'painting', d:71,  side:-1, w:[1549,1800], h:4.5},
+  {key:'sky', frame:'thin',    title:'행복한 바람',                        meta:'116×91cm · Acrylic on canvas · 2021',                           kind:'painting', d:100, side: 1, w:[1800,1399]},
+  {key:'walker',  title:'돌아와 워커',                       meta:'3D VR Painting · 영상',            kind:'digital',  d:116, side:-1, w:[540,540], h:3.7, video:'vid/walker.mp4'},
+  {key:'inner',   title:'내면의 우주를 탐험하다',            meta:'3D VR Painting · 영상',            kind:'digital',  d:138, side:-1, w:[1219,915], video:'vid/inner.mp4'},
+  {key:'pulse2',  title:'우주의 박동 24-2',                  meta:'회화',                           kind:'painting', d:150, side: 1, w:[1800,1487]},
+  {key:'pulse1',  title:'우주의 박동 24-1',                  meta:'회화',                           kind:'painting', d:162, side:-1, w:[1800,1443]},
+  {key:'idea',    title:'관념탈출',                          meta:'3D VR Painting · 영상',            kind:'digital',  d:178, side: 1, w:[1016,1355], h:4.6, video:'vid/idea.mp4'},
+  {key:'rise',    title:'비상 그 너머로',       sub:'비전의 별을 향한 예술혼의 승천', meta:'3D VR Painting · 영상', kind:'digital', d:190, side:-1, w:[1080,720], video:'vid/rise.mp4'},
+  {key:'pinata',  title:'꿈과 행복의 피나타',                meta:'3D VR Painting',                 kind:'digital',  d:202, side: 1, w:[422,422], h:3.5},
+  {key:'beyond',  title:'Beyond Infinity 26-2',              meta:'회화 · Acrylic',                 kind:'painting', d:214, side:-1, w:[1800,1543]},
+  {key:'infinity',title:'Beyond Infinity',                   meta:'Acrylic on canvas · 2026',       kind:'painting', d:228, side: 1, w:[1800,1445]}
+];
+/* 이영조 작가 작품 (제목은 아직 받지 못해 임시로 번호만 붙였습니다) */
+var YOUNGJO = [
+  {key:'yj1', title:'금강산 귀면암', meta:'32×41.5cm · 한지에 수묵담채 · 2000', kind:'painting', d:16,  side:-1, w:[1959,2576]},
+  {key:'yj2', title:'금강산 쌍폭', meta:'125×120cm · 한지에 수묵담채 · 2000', kind:'painting', d:44,  side: 1, w:[2576,2496]},
+  {key:'yj3', title:'북한산 운무', meta:'109×91.5cm · 한지에 수묵담채 · 1976', kind:'painting', d:72,  side:-1, w:[1932,2576]},
+  {key:'yj4', title:'고궁의 내사', meta:'41×32cm · 한지에 수묵담채 · 2000', kind:'painting', d:100, side: 1, w:[2576,1960]},
+  {key:'yj5', title:'금강산 금강폭', meta:'32×41.4cm · 한지에 수묵담채 · 2000', kind:'painting', d:128, side:-1, w:[2018,2576]},
+  {key:'yj6', title:'향원정 춘색', meta:'132×129.5cm · 한지에 수묵담채 · 1978', priv:true, kind:'painting', d:156, side: 1, w:[2272,2576]}
+];
+/* 디지털 갤러리 3개. 작가의 작품이 준비되면 works 배열에 추가합니다 (큰 이미지는 img/, 작은 이미지는 th/ 에 같은 이름으로). */
+var GALLERIES = [
+  {id:'jiyoon',  artist:'이지윤', theme:'sea', code:'', title:'바닷속에서<br>우주로', works:JIYOON, cover:'th/seed.jpg', intro:'깊은 바다에서 출발해 수면을 지나 우주까지 올라가는 길 위에 이지윤 작가의 작품 14점이 놓여 있습니다.'},
+  {id:'youngjo', artist:'이영조', theme:'paper', code:'Y', title:'먹으로 그린<br>우리 강산', works:YOUNGJO, cover:'th/yj3.jpg', intro:'소나무와 바위, 구름 속 산봉우리, 폭포와 고궁의 정자를 먹과 옅은 색으로 그린 이영조 작가의 작품 6점이 한옥의 마당과 마루에 걸려 있습니다.'},
+  {id:'inseo',   artist:'최인서', theme:'sea', code:'I', title:'작품을<br>준비하고 있어요', works:[], intro:'최인서 작가의 디지털 갤러리입니다. 작품은 곧 공개됩니다.'}
+];
+var SLOT_D = [14,34,56,80,104,130,158,188];
+var gIdx = 0, WORKS = [], N = 0, hooks = [];
+function realCount(){ return WORKS.filter(function(w){ return !w.pending; }).length; }
+function findWork(k){
+  for(var g=0;g<GALLERIES.length;g++){ var ws=GALLERIES[g].works; for(var i=0;i<ws.length;i++){ if(ws[i].key===k) return ws[i]; } }
+  return null;
+}
+var PRODUCTS = [
+  {id:'print',    name:'아트 프린트 A3',  desc:'무광 아트지에 인쇄한 포스터',   price:28000, mock:'print'},
+  {id:'postcard', name:'엽서 세트',       desc:'같은 작품 엽서 5장',            price:9000,  mock:'postcard'},
+  {id:'tote',     name:'캔버스 에코백',   desc:'면 캔버스, 한 면 프린트',       price:19000, mock:'tote'},
+  {id:'case',     name:'휴대폰 케이스',   desc:'작품을 가득 채운 하드 케이스',  price:24000, mock:'case', kinds:['painting']},
+  {id:'sticker',  name:'스티커 팩',       desc:'원형 스티커 3장',               price:6000,  mock:'sticker'},
+  {id:'canvas',   name:'캔버스 액자',     desc:'검은 프레임을 두른 소형 캔버스', price:65000, mock:'canvas'},
+  {id:'keyring',  name:'인형 키링',       desc:'작품을 입체 인형으로 만든 키링',  price:15000, mock:'keyring', only:'pinata'}
+];
+var KIND = {painting:'회화', digital:'3D VR Painting'};
+/* 작품마다 살 수 있는 굿즈가 다릅니다: only = 특정 작품 전용, kinds = 작품 종류 제한 */
+function productsFor(w){
+  return PRODUCTS.filter(function(p){
+    if(w.key==='pinata') return p.only==='pinata';
+    if(p.only) return false;
+    return !p.kinds || p.kinds.indexOf(w.kind)>=0;
+  });
+}
+
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function sstep(a,b,x){ var t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); }
+function rnd(a,b){ return a+Math.random()*(b-a); }
+function $(id){ return document.getElementById(id); }
+function zoneIdx(d){ for(var i=0;i<ZONES.length;i++){ if(d<ZONES[i].to) return i; } return ZONES.length-1; }
+function stopOf(i){ return clamp(WORKS[i].d-STOP,0,D-8); }
+function pad3(n){ return ('000'+n).slice(-3); }
+function won(n){ return n.toLocaleString('ko-KR')+'원'; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function full(w){ return w.title+(w.sub?' · '+w.sub:''); }
+function thumb(w){ return 'th/'+w.key+'.jpg'; }
+
+var toastT=0;
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(function(){ t.hidden=true; },2200); }
+
+/* ---------- Lightbox ---------- */
+var lb=$('lb'), lbIdx=0, lbOpen=false;
+function openLB(i){
+  lbIdx=(i+N)%N; var w=WORKS[lbIdx];
+  var vd=$('lbVid'); vd.pause();
+  if(w.video){ $('lbImg').hidden=true; vd.hidden=false; vd.poster='img/'+w.key+'.jpg'; vd.src=w.video; vd.setAttribute('aria-label',w.title+' 영상'); var pr=vd.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  else { vd.hidden=true; vd.removeAttribute('src'); vd.load(); $('lbImg').hidden=false; $('lbImg').src='img/'+w.key+'.jpg'; $('lbImg').alt=w.title; }
+  $('lbBuy').hidden=!!w.priv;
+  $('lbT').textContent=full(w); if(w.priv) $('lbT').insertAdjacentHTML('beforeend','<span class="pc">Private Collection</span>');
+  $('lbM').textContent='E01012-'+(GALLERIES[gIdx].code||'')+pad3(lbIdx+1)+' · '+w.meta;
+  lb.hidden=false; lbOpen=true; $('lbX').focus();
+}
+function closeLB(){ var vd=$('lbVid'); vd.pause(); vd.removeAttribute('src'); vd.load(); lb.hidden=true; lbOpen=false; }
+$('lbX').onclick=closeLB;
+$('lbP').onclick=function(){ openLB(lbIdx-1); };
+$('lbN').onclick=function(){ openLB(lbIdx+1); };
+$('lbBuy').onclick=function(){ var i=lbIdx; closeLB(); selectWork(i); $('market').scrollIntoView(); };
+lb.addEventListener('click',function(e){ if(e.target===lb) closeLB(); });
+
+/* ---------- Archive ---------- */
+var aKind='all', aQuery='', aSort='path';
+function renderArchive(){
+  var list=WORKS.map(function(w,i){ return {w:w,i:i}; }).filter(function(o){
+    if(o.w.pending) return false;
+    if(aKind!=='all' && o.w.kind!==aKind) return false;
+    if(aQuery && (full(o.w)).toLowerCase().indexOf(aQuery)<0) return false;
+    return true;
+  });
+  if(aSort==='title') list.sort(function(a,b){ return a.w.title.localeCompare(b.w.title,'ko'); });
+  $('acount').textContent='전체 '+realCount()+'점 중 '+list.length+'점';
+  $('empty').textContent=realCount()?'조건에 맞는 작품이 없습니다. 검색어를 지우거나 종류를 바꿔 보세요.':'작품을 준비 중입니다. 곧 공개됩니다.';
+  $('empty').hidden=list.length>0;
+  $('grid').innerHTML=list.map(function(o){
+    var w=o.w;
+    return '<article class="work"><button class="im" type="button" data-open="'+o.i+'" aria-label="'+esc(w.title)+' 크게 보기"><img loading="lazy" src="'+thumb(w)+'" alt="'+esc(w.title)+'">'+(w.video?'<span class="vb" aria-hidden="true">▶ 영상</span>':'')+'</button>'+
+      '<div class="no">E01012-'+(GALLERIES[gIdx].code||'')+pad3(o.i+1)+'</div><h3>'+esc(w.title)+(w.priv?'<span class="pc">Private Collection</span>':'')+'</h3>'+(w.sub?'<p class="sub">'+esc(w.sub)+'</p>':'')+
+      '<p class="meta">'+esc(w.meta)+'</p><div class="acts"><button class="lk" type="button" data-open="'+o.i+'">크게 보기</button>'+(w.priv?'':'<button class="lk" type="button" data-buy="'+o.i+'">굿즈 보기</button>')+'</div></article>';
+  }).join('');
+}
+$('grid').addEventListener('click',function(e){
+  var b=e.target.closest('[data-open],[data-buy]'); if(!b) return;
+  if(b.hasAttribute('data-open')) openLB(+b.getAttribute('data-open'));
+  else { selectWork(+b.getAttribute('data-buy')); $('market').scrollIntoView(); }
+});
+Array.prototype.forEach.call(document.querySelectorAll('.chip[data-k]'),function(c){
+  c.onclick=function(){
+    aKind=c.getAttribute('data-k');
+    Array.prototype.forEach.call(document.querySelectorAll('.chip[data-k]'),function(x){ x.setAttribute('aria-pressed',x===c?'true':'false'); });
+    renderArchive();
+  };
+});
+$('q').addEventListener('input',function(){ aQuery=this.value.trim().toLowerCase(); renderArchive(); });
+$('sort').addEventListener('change',function(){ aSort=this.value; renderArchive(); });
+renderArchive();
+
+/* ---------- Market ---------- */
+var mWork=0;
+function mock(kind,w){
+  var s='style="background-image:url('+thumb(w)+')"';
+  var land=(w.w[0]/w.w[1]>1.1)?' land':'';
+  switch(kind){
+    case 'print':    return '<div class="m m-print'+land+'"><i '+s+'></i></div>';
+    case 'postcard': return '<div class="m m-post"><b><i '+s+'></i></b><b><i '+s+'></i></b><b><i '+s+'></i></b></div>';
+    case 'tote':     return '<div class="m m-tote"><u></u><div><i '+s+'></i></div></div>';
+    case 'case':     return '<div class="m m-case"><i '+s+'></i><s></s></div>';
+    case 'video':    return '<div class="m m-video"><i '+s+'></i><s></s></div>';
+    case 'keyring':  return '<div class="m m-key"><u></u><b></b><i '+s+'></i></div>';
+    case 'sticker':  return '<div class="m m-stk"><i '+s+'></i><i '+s+'></i><i '+s+'></i></div>';
+    default:         return '<div class="m m-canvas'+land+(w.frame==='thin'?' thin':'')+'"><i '+s+'></i></div>';
+  }
+}
+function renderThumbs(){
+  $('thumbs').innerHTML=WORKS.map(function(w,i){
+    if(w.pending||w.priv) return '';
+    return '<button type="button" role="radio" aria-checked="'+(i===mWork)+'" aria-label="'+esc(w.title)+'" title="'+esc(w.title)+'" data-w="'+i+'"><img loading="lazy" src="'+thumb(w)+'" alt=""></button>';
+  }).join('');
+}
+function renderProds(){
+  var w=WORKS[mWork];
+  if(!w||w.pending){
+    $('picked').textContent='';
+    $('mcount').textContent='';
+    $('prods').innerHTML='<p id="mEmpty">작품이 공개되면 이곳에서 굿즈를 만나볼 수 있습니다.</p>';
+    return;
+  }
+  $('picked').textContent=full(w);
+  var list=productsFor(w);
+  $('mcount').textContent='상품 '+list.length+'종';
+  $('prods').innerHTML=list.map(function(p){
+    return '<article class="prod"><div class="pimg">'+mock(p.mock,w)+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="pr">'+won(p.price)+'</div>'+
+      '<button class="add" type="button" data-p="'+p.id+'">장바구니 담기</button></article>';
+  }).join('');
+}
+function selectWork(i){ mWork=i; renderThumbs(); renderProds(); }
+$('thumbs').addEventListener('click',function(e){ var b=e.target.closest('[data-w]'); if(b) selectWork(+b.getAttribute('data-w')); });
+$('prods').addEventListener('click',function(e){
+  var b=e.target.closest('[data-p]'); if(!b) return;
+  addToCart(b.getAttribute('data-p'),WORKS[mWork].key);
+});
+/* ---------- Galleries: 겹쳐 놓은 카드에서 고르기 ---------- */
+function slotsFor(g){
+  return SLOT_D.map(function(d,i){
+    return {key:g.id+'-slot'+i, title:'작품 준비 중', meta:g.artist+' 작가', kind:'painting', pending:true, d:d, side:i%2?1:-1, w:[4,3]};
+  });
+}
+function buildDeck(){
+  $('ftabs').innerHTML=GALLERIES.map(function(g,i){
+    return '<button class="ft" type="button" role="radio" data-g="'+i+'" aria-label="'+esc(g.artist)+' 갤러리">'+esc(g.artist)+'</button>';
+  }).join('');
+}
+function updateDeck(){
+  Array.prototype.forEach.call($('ftabs').children,function(b,i){ b.setAttribute('aria-checked',i===gIdx?'true':'false'); });
+}
+function renderTabs(){
+  var h=GALLERIES.map(function(g,i){ return '<button class="chip" type="button" data-g="'+i+'" aria-pressed="'+(i===gIdx)+'">'+esc(g.artist)+'</button>'; }).join('');
+  $('gtabA').innerHTML=h; $('gtabM').innerHTML=h;
+}
+function setGallery(i){
+  gIdx=i; var g=GALLERIES[i];
+  WORKS=g.works.length?g.works:slotsFor(g); N=WORKS.length;
+  if(lbOpen) closeLB();
+  mWork=0; aKind='all'; aQuery=''; $('q').value='';
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-k]'),function(x){ x.setAttribute('aria-pressed',x.getAttribute('data-k')==='all'?'true':'false'); });
+  $('introEy').textContent='Gallery E01012 · '+g.artist;
+  $('introP').textContent=g.intro;
+  $('introH').innerHTML=g.title;
+  $('gallery').classList.toggle('paper',g.theme==='paper');
+  $('hudTag').textContent=g.artist+' · 3D 디지털 갤러리';
+  updateDeck(); renderTabs(); renderArchive(); renderThumbs(); renderProds();
+  hooks.forEach(function(f){ f(); });
+}
+buildDeck();
+function pickG(e){ var b=e.target.closest('[data-g]'); if(b) setGallery(+b.getAttribute('data-g')); }
+$('ftabs').addEventListener('click',pickG);
+$('gtabA').addEventListener('click',pickG);
+$('gtabM').addEventListener('click',pickG);
+setGallery(0);
+
+/* ---------- Cart ---------- */
+var cart=[];
+try{ var saved=JSON.parse(localStorage.getItem('e01012-cart')||'[]'); if(Array.isArray(saved)) cart=saved.filter(function(c){ return c&&findWork(c.w)&&productsFor(findWork(c.w)).some(function(p){return p.id===c.p;})&&c.q>0; }); }catch(err){}
+function saveCart(){ try{ localStorage.setItem('e01012-cart',JSON.stringify(cart)); }catch(err){} }
+function prod(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; }
+function addToCart(p,w){
+  var f=cart.filter(function(c){ return c.p===p&&c.w===w; })[0];
+  if(f) f.q++; else cart.push({p:p,w:w,q:1});
+  saveCart(); renderCart(); toast(prod(p).name+' · '+findWork(w).title+' 담았습니다');
+}
+function renderCart(){
+  var n=0,t=0;
+  cart.forEach(function(c){ n+=c.q; t+=c.q*prod(c.p).price; });
+  $('cartN').textContent=n; $('total').textContent=won(t);
+  $('cartEmpty').hidden=cart.length>0; $('items').hidden=cart.length===0; $('cartFoot').hidden=cart.length===0;
+  $('items').innerHTML=cart.map(function(c,i){
+    var p=prod(c.p), w=findWork(c.w);
+    return '<li><div class="ph"><img src="'+thumb(w)+'" alt=""></div><div><b>'+esc(p.name)+'</b><small>'+esc(w.title)+'</small>'+
+      '<div class="qty"><button type="button" data-d="-1" data-i="'+i+'" aria-label="수량 줄이기">−</button><span>'+c.q+'</span><button type="button" data-d="1" data-i="'+i+'" aria-label="수량 늘리기">+</button></div></div>'+
+      '<div class="lp">'+won(p.price*c.q)+'<br><button class="lk" type="button" data-rm="'+i+'" style="font-size:12.5px;color:var(--muted)">삭제</button></div></li>';
+  }).join('');
+}
+$('items').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  var i=+b.getAttribute('data-i');
+  if(b.hasAttribute('data-d')){ cart[i].q+=+b.getAttribute('data-d'); if(cart[i].q<1) cart.splice(i,1); }
+  else if(b.hasAttribute('data-rm')) cart.splice(+b.getAttribute('data-rm'),1);
+  else return;
+  saveCart(); renderCart();
+});
+function cartOpen(on){ $('cart').hidden=!on; $('shade').hidden=!on; if(on) $('cartX').focus(); else $('cartBtn').focus(); }
+$('cartBtn').onclick=function(){ cartOpen(true); };
+$('cartX').onclick=function(){ cartOpen(false); };
+$('shade').onclick=function(){ cartOpen(false); };
+renderCart();
+
+/* ---------- Header: current section ---------- */
+var navLinks=Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+if('IntersectionObserver' in window){
+  var secs=['gallery','archive','market','workshop'].map($);
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ navLinks.forEach(function(a){ a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id); }); } });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){ io.observe(s); });
+}
+
+/* ---------- 3D gallery ---------- */
+var hero=$('gallery'), canvas=$('gl'), renderer=null;
+try{
+  if(window.THREE){
+    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
+    if(!renderer.getContext()) renderer=null;
+  }
+}catch(err){ renderer=null; }
+if(!renderer){ hero.classList.add('nogl'); hero.style.height='360px'; }
+else initScene();
+
+function initScene(){
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(62,1,0.1,900);
+camera.rotation.order='YXZ';
+function col(h){ return new THREE.Color(h).convertSRGBToLinear(); }
+scene.background=col(0x020c18);
+scene.fog=new THREE.FogExp2(col(0x020c18),0.045);
+
+var KEYS=[
+  [0,0x020c18,.045],[36,0x04293f,.036],[62,0x0a5c80,.028],[82,0x3aa7c9,.022],[88,0xcdeaf5,.02],
+  [102,0x82b8ee,.013],[124,0x3d66c6,.011],[138,0x161f66,.008],[156,0x090829,.006],[176,0x04030f,.0045],[246,0x020108,.004]
+].map(function(k){ return {d:k[0],c:col(k[1]),den:k[2]}; });
+var envC=new THREE.Color();
+function envAt(d){
+  var i=0; while(i<KEYS.length-2 && d>KEYS[i+1].d) i++;
+  var a=KEYS[i], b=KEYS[i+1], u=sstep(a.d,b.d,d);
+  envC.copy(a.c).lerp(b.c,u);
+  return a.den+(b.den-a.den)*u;
+}
+var PAPER_C=col(0xe9eeec);
+function paperEnv(){ envC.copy(PAPER_C); return .011; }
+function canvasTex(w,h,draw){
+  var c=document.createElement('canvas'); c.width=w; c.height=h;
+  draw(c.getContext('2d'),w,h);
+  var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+}
+var glowTex=canvasTex(128,128,function(g,w,h){
+  var r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);
+  r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(.35,'rgba(255,255,255,.35)'); r.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=r; g.fillRect(0,0,w,h);
+});
+var bubbleTex=canvasTex(64,64,function(g,w,h){
+  var r=g.createRadialGradient(w/2,h/2,w*.28,w/2,h/2,w/2);
+  r.addColorStop(0,'rgba(255,255,255,.04)'); r.addColorStop(.82,'rgba(255,255,255,.55)'); r.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=r; g.fillRect(0,0,w,h);
+  g.fillStyle='rgba(255,255,255,.95)'; g.beginPath(); g.arc(w*.36,h*.34,w*.07,0,6.3); g.fill();
+});
+var cloudTex=canvasTex(256,256,function(g,w,h){
+  for(var i=0;i<26;i++){
+    var x=rnd(.2,.8)*w, y=rnd(.35,.65)*h, rad=rnd(.12,.26)*w;
+    var r=g.createRadialGradient(x,y,0,x,y,rad);
+    r.addColorStop(0,'rgba(255,255,255,.5)'); r.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=r; g.fillRect(0,0,w,h);
+  }
+});
+var rayTex=canvasTex(64,256,function(g,w,h){
+  var v=g.createLinearGradient(0,0,0,h);
+  v.addColorStop(0,'rgba(255,255,255,0)'); v.addColorStop(.25,'rgba(255,255,255,.9)'); v.addColorStop(.7,'rgba(255,255,255,.35)'); v.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=v; g.fillRect(0,0,w,h);
+  g.globalCompositeOperation='destination-in';
+  var hz=g.createLinearGradient(0,0,w,0);
+  hz.addColorStop(0,'rgba(0,0,0,0)'); hz.addColorStop(.5,'rgba(0,0,0,1)'); hz.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=hz; g.fillRect(0,0,w,h);
+});
+var moonTex=canvasTex(128,128,function(g,w,h){
+  g.fillStyle='#f4f8ff'; g.beginPath(); g.arc(w*.5,h*.5,w*.38,0,6.3); g.fill();
+  g.globalCompositeOperation='destination-out';
+  g.beginPath(); g.arc(w*.64,h*.43,w*.34,0,6.3); g.fill();
+});
+var rippleTex=canvasTex(256,256,function(g,w,h){
+  g.clearRect(0,0,w,h); g.lineCap='round';
+  for(var i=0;i<70;i++){
+    var x=Math.random()*w, y=Math.random()*h, len=rnd(18,60);
+    g.strokeStyle='rgba(255,255,255,'+rnd(.12,.5).toFixed(2)+')'; g.lineWidth=rnd(1,2.6);
+    for(var ox=-1;ox<=1;ox++){ for(var oy=-1;oy<=1;oy++){
+      g.beginPath(); g.moveTo(x+ox*w-len/2,y+oy*h);
+      g.bezierCurveTo(x+ox*w-len/4,y+oy*h-5,x+ox*w+len/4,y+oy*h+5,x+ox*w+len/2,y+oy*h); g.stroke();
+    }}
+  }
+});
+rippleTex.wrapS=rippleTex.wrapT=THREE.RepeatWrapping; rippleTex.repeat.set(36,36);
+
+function makePoints(n,fill,opt){
+  var pos=new Float32Array(n*3), colr=opt.colors?new Float32Array(n*3):null;
+  for(var i=0;i<n;i++) fill(i,pos,colr);
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  if(colr) g.setAttribute('color',new THREE.BufferAttribute(colr,3));
+  var m=new THREE.PointsMaterial({size:opt.size,map:opt.map,color:opt.color||0xffffff,vertexColors:!!colr,transparent:true,opacity:opt.opacity,depthWrite:false,blending:opt.blend||THREE.NormalBlending,sizeAttenuation:opt.atten!==false,fog:opt.fog!==false});
+  var p=new THREE.Points(g,m); p.frustumCulled=false; scene.add(p);
+  return {pts:p,pos:pos,mat:m,base:opt.opacity};
+}
+var NB=650, bx=new Float32Array(NB), bs=new Float32Array(NB), bp=new Float32Array(NB);
+var bubbles=makePoints(NB,function(i,p){
+  var d=rnd(-4,100); bx[i]=rnd(-16,16); bs[i]=rnd(.35,1.0); bp[i]=rnd(0,6.28);
+  p[i*3]=bx[i]; p[i*3+1]=K*d+rnd(-14,14); p[i*3+2]=-d;
+},{size:.4,map:bubbleTex,color:0xcff6ff,opacity:.8,blend:THREE.AdditiveBlending});
+var plankton=makePoints(520,function(i,p){
+  var d=rnd(0,82); p[i*3]=rnd(-15,15); p[i*3+1]=K*d+rnd(-10,10); p[i*3+2]=-d;
+},{size:.2,map:glowTex,color:0xbff6ff,opacity:.85,blend:THREE.AdditiveBlending});
+function starFill(i,p,c){
+  var d=rnd(100,292); p[i*3]=rnd(-150,150); p[i*3+1]=K*d+rnd(-70,95); p[i*3+2]=-d;
+  var r=Math.random(), tint=r<.6?[1,1,1]:(r<.82?[.7,.9,1]:[1,.82,.62]);
+  c[i*3]=tint[0]; c[i*3+1]=tint[1]; c[i*3+2]=tint[2];
+}
+var starsA=makePoints(2400,starFill,{size:2.2,map:glowTex,opacity:.95,blend:THREE.AdditiveBlending,atten:false,fog:false,colors:true});
+var starsB=makePoints(320,starFill,{size:5,map:glowTex,opacity:.9,blend:THREE.AdditiveBlending,atten:false,fog:false,colors:true});
+
+var clouds=[]; for(var ci=0;ci<18;ci++){
+  var cd=rnd(88,132), cm=new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:0,depthWrite:false,fog:false});
+  var cs=new THREE.Sprite(cm), sc=rnd(12,28);
+  cs.scale.set(sc,sc*.62,1); cs.position.set((Math.random()<.5?-1:1)*rnd(9,34),K*cd+rnd(-5,13),-cd);
+  scene.add(cs); clouds.push({s:cs,m:cm,base:rnd(.35,.6)});
+}
+var moonMat=new THREE.SpriteMaterial({map:moonTex,transparent:true,opacity:0,depthWrite:false,fog:false});
+var moon=new THREE.Sprite(moonMat); moon.scale.set(9,9,1); moon.position.set(-23,K*112+15,-112); scene.add(moon);
+
+var nebulae=[], nebCols=[0x17b6c9,0xc03fb0,0xe58a2c,0x5b45d6];
+for(var ni=0;ni<12;ni++){
+  var nd=rnd(125,252), nm=new THREE.SpriteMaterial({map:glowTex,color:nebCols[ni%4],transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+  var ns=new THREE.Sprite(nm), nsc=rnd(50,95); ns.scale.set(nsc,nsc*rnd(.6,1),1);
+  ns.position.set((Math.random()<.5?-1:1)*rnd(30,80),K*nd+rnd(-30,35),-nd);
+  scene.add(ns); nebulae.push({m:nm,base:rnd(.14,.26)});
+}
+var hexFill=new THREE.MeshBasicMaterial({color:0x59e0ee,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,fog:false});
+var hexLine=new THREE.MeshBasicMaterial({color:0xb9f6ff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,fog:false});
+var hexGeo=new THREE.CircleGeometry(.5,6), ringGeo=new THREE.RingGeometry(.44,.5,6,1);
+var hexes=[]; for(var hi=0;hi<34;hi++){
+  var hd=rnd(128,252), hg=new THREE.Group();
+  hg.add(new THREE.Mesh(hexGeo,hexFill)); hg.add(new THREE.Mesh(ringGeo,hexLine));
+  var hs=rnd(.9,2.6); hg.scale.set(hs,hs,hs);
+  hg.position.set((Math.random()<.5?-1:1)*rnd(7,46),K*hd+rnd(-12,15),-hd);
+  hg.rotation.set(rnd(0,3),rnd(0,3),rnd(0,3)); scene.add(hg);
+  hexes.push({g:hg,sx:rnd(-.3,.3),sy:rnd(-.3,.3),sz:rnd(-.2,.2)});
+}
+var rayMat=new THREE.MeshBasicMaterial({map:rayTex,color:0xbfefff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
+var rays=[]; for(var ri=0;ri<7;ri++){
+  var rd=rnd(30,88), rm=new THREE.Mesh(new THREE.PlaneGeometry(rnd(3,6),70),rayMat);
+  rm.position.set((Math.random()<.5?-1:1)*rnd(5,24),K*rd+14,-rd); rm.rotation.z=(Math.random()<.5?-1:1)*rnd(.18,.34);
+  scene.add(rm); rays.push({m:rm,z:rm.rotation.z,ph:rnd(0,6)});
+}
+var surfMat=new THREE.MeshBasicMaterial({map:rippleTex,color:0xd6f6ff,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+var surf=new THREE.Mesh(new THREE.PlaneGeometry(520,520),surfMat);
+surf.rotation.x=-Math.PI/2; surf.position.set(0,K*SURF,-SURF); scene.add(surf);
+/* 동양화 전시실의 바닥. 멀어질수록 안개처럼 흰 배경에 녹아듭니다 */
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(80,520),new THREE.MeshBasicMaterial({color:col(0xe6e3dc)}));
+floor.rotation.x=-Math.PI/2; floor.position.set(0,-2.7,-200); floor.visible=false; scene.add(floor);
+
+/* 한옥 전시: 앞마당 → 사랑채 → 뒷마당 → 대청마루. 안과 밖을 번갈아 걸으며 족자를 봅니다 */
+var hanok=new THREE.Group(); hanok.visible=false; scene.add(hanok);
+(function(){
+  var FL=-2.7, CE=6.4, WX=10.5;
+  function M(c,map){ return new THREE.MeshLambertMaterial({color:col(c),map:map||null}); }
+  function box(w,h,d,c,x,y,z,map,par){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,map)); m.position.set(x,y,z); (par||hanok).add(m); return m; }
+  function tex(w,h,fn,rx,ry){ var t=canvasTex(w,h,fn); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); t.anisotropy=4; return t; }
+  function planksT(rx,ry){ return tex(256,256,function(g,w,h){ g.fillStyle='#c99d66'; g.fillRect(0,0,w,h); for(var i=0;i<4;i++){ g.fillStyle=i%2?'rgba(120,76,30,.10)':'rgba(255,230,180,.10)'; g.fillRect(i*64,0,64,h); g.fillStyle='rgba(80,48,18,.55)'; g.fillRect(i*64,0,3,h); } g.fillRect(0,0,w,2); },rx,ry); }
+  function latticeT(rx){ return tex(256,256,function(g,w,h){ g.fillStyle='#f3ecd8'; g.fillRect(0,0,w,h); g.strokeStyle='#6d4a2c'; g.lineWidth=7; g.strokeRect(3,3,w-6,h-6); g.lineWidth=5; for(var i=1;i<4;i++){ g.beginPath(); g.moveTo(i*64,0); g.lineTo(i*64,h); g.stroke(); } for(var j=1;j<4;j++){ g.beginPath(); g.moveTo(0,j*64); g.lineTo(w,j*64); g.stroke(); } },rx,1); }
+  function stoneT(rx){ return tex(256,128,function(g,w,h){ g.fillStyle='#d3ccb9'; g.fillRect(0,0,w,h); g.strokeStyle='rgba(90,84,70,.55)'; g.lineWidth=3; for(var r=0;r<2;r++){ var y=r*64; g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); for(var x=(r?64:0);x<w;x+=128){ g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+64); g.stroke(); } } },rx,1); }
+  function tileT(len){ return tex(128,128,function(g,w,h){ g.fillStyle='#43474b'; g.fillRect(0,0,w,h); for(var i=0;i<8;i++){ g.fillStyle=i%2?'#383c40':'#4d5256'; g.fillRect(i*16,0,16,h); g.fillStyle='#2a2d30'; g.fillRect(i*16,0,2,h); } },6,len/6); }
+  function plane(w,h,mat,x,y,z,rx,ry){ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat); m.position.set(x,y,z); m.rotation.x=rx||0; m.rotation.y=ry||0; hanok.add(m); return m; }
+  function cyl(rt,rb,h,c,x,y,z){ var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),M(c)); m.position.set(x,y,z); hanok.add(m); return m; }
+  hanok.add(new THREE.AmbientLight(0xffffff,.82));
+  var sun=new THREE.DirectionalLight(0xfff4e0,.42); sun.position.set(-6,12,8); hanok.add(sun);
+
+  function interior(a,b,closed){
+    var len=b-a, zc=-(a+b)/2;
+    plane(2*WX+2,len,M(0xffffff,planksT(4,len/5)),0,FL,zc,-Math.PI/2);
+    plane(2*WX+2,len,M(0x6c4a2f),0,CE,zc,Math.PI/2);
+    for(var z=a+6;z<b;z+=12) box(2*WX+1,.8,.6,0x4b301f,0,CE-.4,-z);
+    for(var x=-9;x<=9;x+=3) box(.34,.34,len,0x593a21,x,CE-.18,zc);
+    [-1,1].forEach(function(s){
+      box(.7,.55,len,0x4b301f,s*(WX-.4),CE-.5,zc);
+      var wl=plane(len,CE-FL,M(0xffffff,latticeT(len/9)),s*WX,(CE+FL)/2,zc,0,-s*Math.PI/2);
+      for(var z2=a+3;z2<b;z2+=14){ cyl(.4,.42,CE-FL,0x7c4128,s*(WX-.5),(CE+FL)/2,-z2); cyl(.58,.62,.4,0x9a958a,s*(WX-.5),FL+.2,-z2); }
+    });
+    if(closed){ plane(2*WX,CE-FL,M(0xffffff,latticeT(2.4)),0,(CE+FL)/2,-b); }
+  }
+  function courtyard(a,b){
+    var len=b-a, zc=-(a+b)/2;
+    plane(120,len,M(0xdad3c0),0,FL,zc,-Math.PI/2);
+    for(var z=a+2;z<b;z+=4.4) box(4,.14,3.5,0xaaa597,0,FL+.07,-z);
+    [-1,1].forEach(function(s){
+      box(.9,2.3,len,0xffffff,s*(WX+.3),FL+1.15,zc,stoneT(len/4));
+      box(1.5,.5,len,0x3b3e42,s*(WX+.3),FL+2.55,zc);
+      var bz=zc;
+      var bx=s*(WX+10), th=.47, R=FL+8.4, half=7.2, L=half/Math.cos(th)+.8;
+      box(14,6.4,len*.85,0xe2d9c5,bx,FL+3.2,bz,latticeT(len/9));
+      var sl=box(L,.5,len*.85+3,0xffffff,bx-half/2,R-(half/2)*Math.tan(th),bz,tileT(len)); sl.rotation.z=th;
+      var sr=box(L,.5,len*.85+3,0xffffff,bx+half/2,R-(half/2)*Math.tan(th),bz,tileT(len)); sr.rotation.z=-th;
+      box(1,.7,len*.85+3.2,0x2b2e31,bx,R+.2,bz);
+      for(var z3=a+8;z3<b;z3+=22){
+        cyl(.32,.45,6.2,0x5a4332,s*(WX+3.5),FL+3.1,-z3);
+        [[5.8,3.1],[7.6,2.5],[9.1,1.8]].forEach(function(p){ var f=new THREE.Mesh(new THREE.SphereGeometry(p[1],10,8),M(0x4f6e4c)); f.scale.y=.52; f.position.set(s*(WX+3.5),FL+p[0],-z3); hanok.add(f); });
+      }
+    });
+  }
+  /* 지붕: 마당 쪽으로 길게 내민 처마와 나무 서까래, 어두운 기와 */
+  function louverT(){ return tex(128,128,function(g,w,h){ g.fillStyle='#3d3a33'; g.fillRect(0,0,w,h); for(var i=0;i<8;i++){ g.fillStyle='#5a554a'; g.fillRect(i*16+3,0,8,h); } },1,1); }
+  function roof(a,b,eA,eB){
+    var za=a-eA, zb=b+eB, len=zb-za, zc=-(za+zb)/2, half=WX+2.5, th=.3, ye=CE+.7, R=ye+half*Math.tan(th), L=half/Math.cos(th)+.7;
+    var wood=0xb98650, dark=0x2e3135;
+    function soffit(z0,z1){ var l=z1-z0; if(l<=0) return; plane(2*half,l,M(0xffffff,planksT(5,l/5)),0,CE+.02,-(z0+z1)/2,Math.PI/2); for(var x=-half+1;x<half;x+=2.6) box(.3,.34,l,0x7a4f2a,x,CE-.16,-(z0+z1)/2); box(2*half+.4,.9,.45,dark,0,CE+.5,-(z0===za?z0:z1)); }
+    if(eA) soffit(za,a); if(eB) soffit(b,zb);
+    [-1,1].forEach(function(s){
+      var sl=box(L,.5,len+1.2,0xffffff,s*half/2,R-(half/2)*Math.tan(th),zc,tileT(len)); sl.rotation.z=-s*th;
+      box(.5,.5,len+1.2,dark,s*(half+.1),ye-.15,zc);
+    });
+    box(1.1,.7,len+1.4,0x232629,0,R+.15,zc);
+    [a,b].forEach(function(z,i){
+      if(i===0&&!eA&&false) return;
+      var shp=new THREE.Shape(); shp.moveTo(-half,CE); shp.lineTo(half,CE); shp.lineTo(half,ye-.3); shp.lineTo(0,R-.3); shp.lineTo(-half,ye-.3); shp.closePath();
+      var gm=new THREE.Mesh(new THREE.ShapeGeometry(shp),M(0xffffff,planksT(6,3))); gm.position.set(0,0,-z); hanok.add(gm);
+      var gb=gm.clone(); gb.rotation.y=Math.PI; hanok.add(gb);
+      [-1,1].forEach(function(s){ cyl(.42,.46,CE-FL+.5,0xc08a45,s*(WX-.5),(CE+FL)/2+.25,-z); });
+      [-1,1].forEach(function(s){ var lv=box(3.6,CE-FL-.9,.18,0xffffff,s*(WX-2.6),(CE+FL)/2-.45,-(z+(i?.9:-.9)),louverT()); });
+    });
+  }
+  courtyard(-10,30); interior(30,88); courtyard(88,114); interior(114,196,true);
+  roof(30,88,9,9); roof(114,196,9,2);
+})();
+
+
+/* Artworks */
+var loader=new THREE.TextureLoader();
+var loaded=0, pieces=[], planes=[], built=[], buildId=0, pendTex=null;
+function loadTick(id){
+  if(id!==buildId) return; loaded++; var real=realCount();
+  $('prog').textContent=real===0?'작품 준비 중':(loaded>=real?'작품 '+real+'점 준비 완료':'작품 불러오는 중 '+loaded+'/'+real);
+}
+function pendingTex(){
+  if(!pendTex) pendTex=canvasTex(512,384,function(g,w,h){
+    g.fillStyle='#0d1822'; g.fillRect(0,0,w,h);
+    g.strokeStyle='rgba(127,227,240,.35)'; g.lineWidth=2; g.setLineDash([10,8]); g.strokeRect(16,16,w-32,h-32);
+    g.fillStyle='rgba(233,242,245,.7)'; g.font='28px "IBM Plex Sans KR",sans-serif'; g.textAlign='center'; g.fillText('작품 준비 중',w/2,h/2+10);
+  });
+  return pendTex;
+}
+var maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+function buildWorks(){
+  built.forEach(function(g){
+    scene.remove(g);
+    g.traverse(function(o){
+      if(o.material){ if(o.material.map && o.material.map!==glowTex && o.material.map!==pendTex) o.material.map.dispose(); o.material.dispose(); }
+      if(o.geometry && !o.isSprite) o.geometry.dispose();
+    });
+  });
+  built=[]; pieces=[]; planes=[]; loaded=0; buildId++; hoverIdx=-1;
+  var id=buildId, real0=realCount();
+  $('prog').textContent=real0===0?'작품 준비 중':'작품 불러오는 중 0/'+real0;
+  WORKS.forEach(function(w,i){
+  var asp=w.w[0]/w.w[1], h=w.h||4.2, wd=h*asp;
+  if(wd>5.6){ wd=5.6; h=wd/asp; }
+  var z=ZONES[zoneIdx(w.d)];
+  var g=new THREE.Group(), x=w.side*5.4, y=K*w.d+.3, ry=-w.side*.3;
+  g.position.set(x,y,-w.d); g.rotation.y=ry;
+  var glow=new THREE.Sprite(new THREE.SpriteMaterial(paper?{map:glowTex,color:0x000000,transparent:true,opacity:.13,depthWrite:false,fog:false}:{map:glowTex,color:z.tint,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  glow.scale.set(wd*2,h*2,1); glow.position.z=-.3; g.add(glow);
+  if(w.kind==='painting'){
+    var thin=w.frame==='thin'; var fm=thin?.08:(paper?.5:.16); var fr=new THREE.Mesh(new THREE.BoxGeometry(wd+fm,h+fm,.09),new THREE.MeshBasicMaterial({color:col(thin?0xf6f6f2:(paper?0xe3dccd:0x0a121a))}));
+    fr.position.z=-.05; g.add(fr);
+    if(paper){
+      var box2=function(a,b,c,hex,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),new THREE.MeshBasicMaterial({color:col(hex)})); m.position.z=z; g.add(m); return m; };
+      box2(wd+2.1,h+2.1,.14,0x5a3a24,-.24); box2(wd+1.6,h+1.6,.16,0xf1ead8,-.22);
+    }
+  }else{
+    var ln=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(wd+.12,h+.12)),new THREE.LineBasicMaterial({color:col(0x7fe3f0),transparent:true,opacity:.8}));
+    ln.position.z=.004; g.add(ln);
+  }
+  var mat=new THREE.MeshBasicMaterial({color:col(0x14212c)});
+  var pl=new THREE.Mesh(new THREE.PlaneGeometry(wd,h),mat); pl.position.z=.003; pl.userData.idx=i; g.add(pl);
+  scene.add(g); planes.push(pl);
+  pieces.push({g:g,baseY:y,ry:ry,ph:i*1.7,hov:0});
+  built.push(g);
+  if(w.pending){ mat.map=pendingTex(); mat.color.set(0xffffff); mat.needsUpdate=true; return; }
+  loader.load(thumb(w),function(t){
+    if(id!==buildId){ t.dispose(); return; }
+    t.encoding=THREE.sRGBEncoding; t.anisotropy=maxAniso; mat.map=t; mat.color.set(0xffffff); mat.needsUpdate=true; loadTick(id);
+  },undefined,function(){ loadTick(id); });
+  });
+}
+
+/* Rail */
+var rail=$('rail'), segs=[];
+function buildZones(){
+  Array.prototype.forEach.call(rail.querySelectorAll('.seg'),function(s){ s.remove(); }); segs=[];
+  ZONES.forEach(function(z){
+  var b=document.createElement('button'); b.type='button'; b.className='seg';
+  b.style.flex=(z.to-z.from)+' 1 0'; b.style.setProperty('--tint','#'+('000000'+z.tint.toString(16)).slice(-6));
+  b.textContent=z.name; b.setAttribute('aria-label',z.name+'으로 이동');
+  b.onclick=function(){ manual(); for(var k=0;k<N;k++){ if(WORKS[k].d>=z.from){ goTo(k); break; } } };
+  rail.appendChild(b); segs.push(b);
+  });
+}
+var mk=document.createElement('div'); mk.id='mk'; rail.appendChild(mk);
+function buildDots(){
+  Array.prototype.forEach.call(rail.querySelectorAll('.dot'),function(d){ d.remove(); });
+  WORKS.forEach(function(w,i){
+  var b=document.createElement('button'); b.type='button'; b.className='dot'; b.style.left=(w.d/D*100)+'%';
+  b.setAttribute('aria-label',w.title); b.title=w.title;
+  b.onclick=function(){ goTo(i); };
+  rail.appendChild(b);
+  });
+}
+
+/* Navigation state */
+var dCur=0, dTar=0, yaw=0, yawT=0, pitch=0, pitchT=0, focusYaw=0, curIdx=-1, entered=false, moved=false, started=false, vis=true;
+var paper=false;
+var tour={on:false,i:-1,wait:0}, userDrive=false, baseFov=62;
+var keys={up:false,down:false};
+function nextIdx(){ for(var i=0;i<N;i++){ if(stopOf(i)>dTar+.8) return i; } return -1; }
+function prevIdx(){ for(var i=N-1;i>=0;i--){ if(stopOf(i)<dTar-.8) return i; } return -1; }
+function aimYaw(i){ return -WORKS[i].side*Math.atan(5.4/STOP)*(camera.aspect<1?.95:.66); }
+function goTo(i){ dTar=stopOf(i); focusYaw=aimYaw(i); pitchT=0; sawInput(); }
+function sawInput(){ if(!moved){ moved=true; $('hint').classList.remove('on'); } }
+function manual(){ if(tour.on) setTour(false); focusYaw=0; sawInput(); }
+function setTour(on){
+  tour.on=on; tour.wait=0; var b=$('tour'); b.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'멈추기':'자동 관람';
+  if(on){ var n=nextIdx(); if(n<0){ n=0; } tour.i=n; goTo(n); }
+}
+function enter(){
+  hero.classList.add('in'); entered=true;
+  if(!started){
+    started=true;
+    setTimeout(function(){ if(!moved){ goTo(0); moved=false; $('hint').classList.add('on'); } },500);
+    setTimeout(function(){ if(!moved){ $('hint').classList.remove('on'); } },9000);
+  }
+}
+function leave(){
+  if(!entered) return;
+  entered=false; hero.classList.remove('in'); keys.up=keys.down=false;
+  if(tour.on) setTour(false);
+  $('go').textContent='이어서 둘러보기';
+}
+$('prev').onclick=function(){ var i=prevIdx(); if(tour.on) setTour(false); goTo(i<0?0:i); };
+$('next').onclick=function(){ var i=nextIdx(); if(tour.on) setTour(false); if(i>=0) goTo(i); };
+$('tour').onclick=function(){ setTour(!tour.on); };
+$('leave').onclick=leave;
+$('cOpen').onclick=function(){ if(curIdx>=0) openLB(curIdx); };
+$('go').onclick=enter;
+
+/* Input. Wheel moves through the gallery only after entering, and hands the page back at either end. */
+hero.addEventListener('wheel',function(e){
+  if(lbOpen||!entered||!userDrive) return;
+  var dy=e.deltaY;
+  if((dy>0&&dTar>=D-8-.05)||(dy<0&&dTar<=.05)) return;
+  e.preventDefault(); manual();
+  dTar=clamp(dTar+dy*.045,0,D-8);
+},{passive:false});
+
+hero.addEventListener('pointerdown',function(){ userDrive=true; },true);
+var drag=null, hoverIdx=-1, ray=new THREE.Raycaster(), mouse=new THREE.Vector2();
+function pick(cx,cy){
+  var r=canvas.getBoundingClientRect();
+  mouse.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1); ray.setFromCamera(mouse,camera);
+  var h=ray.intersectObjects(planes,false)[0]; return h?h.object.userData.idx:-1;
+}
+canvas.addEventListener('pointerdown',function(e){
+  if(!entered||lbOpen) return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),touch:e.pointerType==='touch'};
+  try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+  canvas.classList.add('drag');
+});
+canvas.addEventListener('pointermove',function(e){
+  if(drag&&e.pointerId===drag.id){
+    var dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY;
+    if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>6){ sawInput(); }
+    yawT=clamp(yawT+dx*.004,-1.1,1.1); focusYaw=yawT;
+    if(drag.touch){ if(tour.on) setTour(false); dTar=clamp(dTar-dy*.09,0,D-8); }
+    else pitchT=clamp(pitchT+dy*.003,-.45,.45);
+  }else if(entered&&!lbOpen&&e.pointerType==='mouse'){
+    var h=pick(e.clientX,e.clientY); if(h!==hoverIdx){ hoverIdx=h; canvas.classList.toggle('hit',h>=0); }
+  }
+});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id) return;
+  var mv=Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy), quick=performance.now()-drag.t<450;
+  canvas.classList.remove('drag');
+  if(e.type==='pointerup'&&mv<7&&quick){ var h=pick(e.clientX,e.clientY); if(h>=0&&!WORKS[h].pending){ openLB(h); } }
+  drag=null;
+}
+canvas.addEventListener('pointerup',endDrag);
+canvas.addEventListener('pointercancel',endDrag);
+
+function typing(t){ return t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'); }
+window.addEventListener('keydown',function(e){ if(entered) userDrive=true;
+  if(e.key==='Escape'){
+    if(lbOpen){ closeLB(); return; }
+    if(!$('cart').hidden){ cartOpen(false); return; }
+    if(entered){ leave(); return; }
+    return;
+  }
+  if(lbOpen){
+    if(e.key==='ArrowRight') openLB(lbIdx+1);
+    else if(e.key==='ArrowLeft') openLB(lbIdx-1);
+    return;
+  }
+  if(!entered||typing(e.target)) return;
+  var k=e.key;
+  if(k==='ArrowUp'||k==='w'||k==='W'){ keys.up=true; manual(); e.preventDefault(); }
+  else if(k==='ArrowDown'||k==='s'||k==='S'){ keys.down=true; manual(); e.preventDefault(); }
+  else if(k==='ArrowRight'||k==='d'||k==='D'||k==='PageDown'){ $('next').click(); e.preventDefault(); }
+  else if(k==='ArrowLeft'||k==='a'||k==='A'||k==='PageUp'){ $('prev').click(); e.preventDefault(); }
+  else if(k==='Home'){ manual(); dTar=0; e.preventDefault(); }
+  else if(k==='End'){ manual(); dTar=D-8; e.preventDefault(); }
+  else if(k==='Enter'&&curIdx>=0&&!WORKS[curIdx].pending&&document.activeElement===document.body){ openLB(curIdx); }
+});
+window.addEventListener('keyup',function(e){
+  var k=e.key;
+  if(k==='ArrowUp'||k==='w'||k==='W') keys.up=false;
+  if(k==='ArrowDown'||k==='s'||k==='S') keys.down=false;
+});
+
+function resize(){
+  var w=hero.clientWidth, h=hero.clientHeight; if(!w||!h) return;
+  renderer.setSize(w,h,false); camera.aspect=w/h; baseFov=camera.aspect<1?72:62; camera.fov=baseFov; camera.updateProjectionMatrix();
+}
+if(window.ResizeObserver) new ResizeObserver(resize).observe(hero); else window.addEventListener('resize',resize);
+resize();
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){
+    var r=es[0].intersectionRatio; vis=es[0].isIntersecting;
+    if(r<.25) { keys.up=keys.down=false; if(entered&&!vis) leave(); }
+  },{threshold:[0,.25,.5]}).observe(hero);
+}
+
+/* HUD */
+var lastZone=-1, lastDepth='', lastCur=-2;
+function depthText(d){
+  if(paper) return '관람 '+Math.round(clamp(d/(D-8),0,1)*100)+'%';
+  if(d<SURF-1.2) return '수심 '+Math.round((SURF-d)*.9)+' m';
+  if(d<SURF+1.2) return '해수면';
+  var alt=d<128?.3*(d-SURF):12.6*Math.exp((d-128)/12.1);
+  if(alt<10) return '고도 '+alt.toFixed(1)+' km';
+  if(alt<10000) return '고도 '+Math.round(alt).toLocaleString('ko-KR')+' km';
+  return '고도 '+(alt/10000).toFixed(1)+'만 km';
+}
+function hudUpdate(){
+  var z=zoneIdx(dCur+4);
+  if(z!==lastZone){ lastZone=z; $('zone').textContent=ZONES[z].name; segs.forEach(function(s,i){ s.classList.toggle('cur',i===z); }); }
+  var t=depthText(dCur); if(t!==lastDepth){ lastDepth=t; $('depth').textContent=t; }
+  mk.style.left=(dCur/D*100)+'%';
+  var best=-1, bd=1e9;
+  for(var i=0;i<N;i++){ var q=Math.abs((WORKS[i].d-dCur)-STOP); if(q<bd){ bd=q; best=i; } }
+  var idx=bd<6.5?best:-1;
+  if(idx!==lastCur){
+    lastCur=idx; curIdx=idx; var card=$('card');
+    if(idx>=0){
+      var w=WORKS[idx]; $('cTitle').textContent=w.title; if(w.priv) $('cTitle').insertAdjacentHTML('beforeend','<span class="pc">Private Collection</span>'); $('cSub').textContent=w.sub||''; $('cSub').hidden=!w.sub; $('cMeta').textContent=w.meta; $('cOpen').hidden=!!w.pending;
+      card.classList.add('on');
+    }else card.classList.remove('on');
+  }
+}
+
+/* Loop */
+var last=0, hudT=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!vis){ last=0; return; }
+  var t=now/1000, dt=Math.min(.05,last?t-last:.016); last=t;
+
+  if(entered){
+    if(keys.up) dTar=clamp(dTar+22*dt,0,D-8);
+    if(keys.down) dTar=clamp(dTar-22*dt,0,D-8);
+    if(tour.on){
+      if(Math.abs(dCur-dTar)<.35){
+        tour.wait+=dt;
+        if(tour.wait>5){ tour.i++; tour.wait=0; if(tour.i>=N){ setTour(false); } else { goTo(tour.i); } }
+      }
+    }
+  }
+  dCur+=(dTar-dCur)*(1-Math.exp(-dt*(reduce?5:2.6)));
+  if(!drag){ yawT+=(focusYaw-yawT)*(1-Math.exp(-dt*.9)); pitchT*=Math.exp(-dt*.6); }
+  yaw+=(yawT-yaw)*(1-Math.exp(-dt*7)); pitch+=(pitchT-pitch)*(1-Math.exp(-dt*7));
+
+  var sway=reduce?0:1;
+  camera.position.set(Math.sin(t*.3)*.22*sway, K*dCur+Math.sin(t*.5)*.1*sway, -dCur);
+  var zq=1e9; for(var zi=0;zi<N;zi++){ var zd=Math.abs(WORKS[zi].d-dCur-STOP); if(zd<zq) zq=zd; }
+  var zt=baseFov*(1-(camera.aspect<1?.08:.26)*(1-sstep(.4,6,zq))*(entered?1:0));
+  if(Math.abs(zt-camera.fov)>.02){ camera.fov+=(zt-camera.fov)*(1-Math.exp(-dt*5)); camera.updateProjectionMatrix(); }
+  camera.rotation.y=yaw+Math.sin(t*.21)*.012*sway;
+  camera.rotation.x=Math.atan(K)+pitch+Math.sin(t*.27)*.008*sway;
+
+  var den=paper?paperEnv():envAt(dCur);
+  scene.background.copy(envC); scene.fog.color.copy(envC); scene.fog.density=den;
+
+  var wBub=1-sstep(80,98,dCur), wPlk=1-sstep(60,84,dCur), wStar=sstep(104,150,dCur);
+  var wCloud=sstep(84,96,dCur)*(1-sstep(122,142,dCur)), wMoon=sstep(92,108,dCur)*(1-sstep(150,172,dCur));
+  var wNeb=sstep(128,168,dCur), wHex=sstep(124,152,dCur), wRay=sstep(26,48,dCur)*(1-sstep(80,94,dCur)), wSurf=1-sstep(100,118,dCur);
+
+  if(paper){ wBub=0; wPlk=0; wStar=0; wCloud=0; wMoon=0; wNeb=0; wHex=0; wRay=0; wSurf=0; }
+  bubbles.mat.opacity=bubbles.base*wBub; bubbles.pts.visible=wBub>.01;
+  if(bubbles.pts.visible){
+    var bp3=bubbles.pos;
+    for(var i=0;i<NB;i++){
+      var y=bp3[i*3+1]+bs[i]*dt*(reduce?.4:1), d=-bp3[i*3+2];
+      if(y>K*d+14) y-=28;
+      bp3[i*3+1]=y; bp3[i*3]=bx[i]+Math.sin(t*.6+bp[i])*.35;
+    }
+    bubbles.pts.geometry.attributes.position.needsUpdate=true;
+  }
+  plankton.mat.opacity=plankton.base*wPlk; plankton.pts.visible=wPlk>.01;
+  starsA.mat.opacity=starsA.base*wStar; starsB.mat.opacity=starsB.base*wStar; starsA.pts.visible=starsB.pts.visible=wStar>.01;
+  for(var c=0;c<clouds.length;c++) clouds[c].m.opacity=clouds[c].base*wCloud;
+  moonMat.opacity=.92*wMoon;
+  for(var n=0;n<nebulae.length;n++) nebulae[n].m.opacity=nebulae[n].base*wNeb;
+  hexFill.opacity=.2*wHex; hexLine.opacity=.65*wHex;
+  if(wHex>.01&&!reduce){ for(var h=0;h<hexes.length;h++){ var hx=hexes[h]; hx.g.rotation.x+=hx.sx*dt; hx.g.rotation.y+=hx.sy*dt; hx.g.rotation.z+=hx.sz*dt; } }
+  rayMat.opacity=.2*wRay;
+  for(var r=0;r<rays.length;r++) rays[r].m.rotation.z=rays[r].z+(reduce?0:Math.sin(t*.25+rays[r].ph)*.05);
+  surfMat.opacity=.4*wSurf; surf.visible=wSurf>.01;
+  rippleTex.offset.x=t*.012*sway; rippleTex.offset.y=t*.007*sway;
+
+  for(var p=0;p<pieces.length;p++){
+    var pc=pieces[p], target=(hoverIdx===p)?1:0; pc.hov+=(target-pc.hov)*(1-Math.exp(-dt*8));
+    pc.g.position.y=pc.baseY+Math.sin(t*.6+pc.ph)*.1*sway;
+    pc.g.rotation.y=pc.ry+Math.sin(t*.35+pc.ph)*.03*sway;
+    var s=1+pc.hov*.035; pc.g.scale.set(s,s,s);
+  }
+
+  hudT+=dt; if(hudT>.08){ hudT=0; hudUpdate(); }
+  renderer.render(scene,camera);
+}
+/* 갤러리를 바꿀 때마다 3D 공간의 작품과 레일을 다시 만듭니다 */
+var autoT=0;
+var rebuild3D=function(){
+  if(entered) leave();
+  if(tour.on) setTour(false);
+  dCur=0; dTar=0; yaw=0; yawT=0; focusYaw=0; pitch=0; pitchT=0; lastCur=-2; curIdx=-1;
+  started=false; moved=false; $('go').textContent='입장하기'; $('hint').classList.remove('on');
+  paper=GALLERIES[gIdx].theme==='paper';
+  K=paper?0:.24; ZONES=paper?PAPER_ZONES:SEA_ZONES; floor.visible=false; hanok.visible=paper;
+  var far=0; WORKS.forEach(function(w){ if(w.d>far) far=w.d; });
+  D=paper?far+36:246;
+  lastZone=-1; lastDepth='';
+  buildZones(); buildWorks(); buildDots();
+  clearTimeout(autoT); if(!reduce&&realCount()>0) autoT=setTimeout(function(){ if(!entered){ enter(); setTour(true); } },900);
+};
+hooks.push(rebuild3D); rebuild3D();
+hudUpdate();
+requestAnimationFrame(frame);
+}
+})();
+</script>
+
+<script>
+(function(){
+var CELLS=[[264,53,[165,0,174,13,195,24,203,106,261,126,278,124,318,82,333,72,346,49,340,0]],[442,35,[342,0,351,56,383,66,401,77,416,78,434,89,465,77,477,67,504,56,512,57,523,51,526,44,547,35,556,3]],[350,162,[350,56,344,56,334,72,270,132,263,183,261,227,329,261,373,247,407,229,423,228,430,126,440,91,416,80,395,76,390,70,372,67]],[516,175,[545,46,530,47,452,88,436,107,424,224,468,302,486,302,551,282,577,251,608,201,601,93]],[380,321,[422,230,396,234,329,266,302,327,312,407,423,389,453,333,464,301]],[357,473,[421,392,411,390,311,411,291,436,278,464,261,481,261,487,299,558,409,533,420,512,449,476,441,436]],[504,382,[553,285,466,305,424,387,455,475,478,474,546,452,584,372,584,361,562,320]],[506,525,[599,509,550,456,478,475,449,477,414,522,410,541,445,576,462,584,543,587,574,555,598,521]],[605,38,[543,37,543,44,600,91,607,91,666,45,666,35,651,0,559,0,549,34]],[724,28,[654,0,667,38,715,61,736,76,745,75,759,54,759,47,796,3]],[680,138,[668,43,602,96,613,197,634,207,654,208,659,217,715,230,747,172,766,159,766,152,751,120,744,83,715,62]],[651,296,[609,201,555,279,554,294,586,364,701,379,753,321,751,307,720,243,707,229,655,217,654,210]],[814,75,[864,0,799,0,762,45,745,76,745,88,763,150,844,139,867,97,872,96,883,69]],[958,28,[865,0,888,63,963,69,1002,55,1068,15,1069,7,1073,6,1073,0]],[921,127,[847,139,852,150,906,195,918,193,971,165,991,163,982,134,975,81,963,74,936,71,935,67,884,64,877,88]],[818,244,[761,161,747,174,725,209,717,236,758,321,837,345,903,300,908,205,843,149,787,154]],[1084,87,[1197,0,1074,0,1069,15,999,58,968,70,968,76,979,88,982,127,990,155,1029,170,1073,179,1173,123,1178,117,1181,97,1171,39]],[1243,104,[1200,0,1172,39,1184,105,1179,110,1178,124,1190,125,1216,138,1260,176,1243,272,1256,274,1259,269,1273,265,1273,255,1279,252,1282,294,1287,295,1287,0]],[982,238,[1066,191,1040,177,987,164,975,170,966,169,907,197,911,298,964,317,981,318,1051,266,1063,227]],[1156,224,[1190,126,1180,125,1144,141,1073,180,1058,180,1058,186,1067,191,1067,212,1058,255,1046,278,1060,280,1080,299,1118,322,1128,322,1141,315,1150,316,1238,271,1259,191,1257,174,1216,139]],[772,388,[753,322,703,376,702,387,736,446,775,454,832,417,834,355,798,334]],[917,382,[904,299,886,315,834,346,834,408,841,422,901,467,910,468,989,421,991,413,1006,402,1007,391,993,359,983,319,960,317]],[1056,351,[1045,279,985,321,1008,391,1007,408,1035,405,1069,415,1087,415,1123,379,1118,329,1056,279]],[1214,450,[1280,264,1259,270,1254,278,1244,276,1241,280,1228,279,1145,321,1119,323,1129,378,1161,400,1164,410,1155,415,1155,421,1163,428,1161,445,1178,463,1173,467,1169,505,1185,531,1185,538,1156,535,1145,541,1135,572,1120,588,1096,656,1083,671,1083,677,1104,678,1129,636,1140,601,1139,588,1154,581,1171,559,1175,561,1178,581,1173,592,1173,620,1168,632,1157,631,1154,658,1162,656,1186,623,1211,606,1223,606,1231,597,1287,596,1287,297,1281,294]],[640,441,[586,366,553,438,550,455,603,512,638,513,686,507,734,448,708,395,693,379]],[1009,496,[1066,415,1040,407,1005,410,960,438,916,473,918,498,945,563,956,578,973,583,1035,583,1088,522,1089,440]],[857,538,[831,419,779,450,779,457,790,459,781,561,811,622,878,649,896,650,945,584,939,549,917,498,914,469,904,470,846,425]],[735,518,[786,458,738,448,704,484,682,513,688,587,717,582,779,556]],[617,588,[681,511,600,514,575,555,546,585,546,652,591,660,639,661,686,597]],[722,654,[780,561,688,592,641,658,639,674,666,746,678,748,711,739,754,720,805,625,805,614]],[828,698,[894,652,806,624,761,706,757,728,768,744,776,744,799,770,822,766,882,739,890,706]]];
+var IW=1288, IH=1068;
+var $=function(i){return document.getElementById(i)};
+var cv=$('pl-cv'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var img=new Image(), ready=false;
+img.onload=function(){ ready=true; fit(); kick(); };
+img.onerror=function(){ $('pl-hint').textContent='작품 이미지를 불러오지 못했어요'; };
+img.src='img/hex.jpg';
+var cells=CELLS.map(function(c){ var p=[],xs=[],ys=[]; for(var i=0;i<c[2].length;i+=2){ p.push([c[2][i],c[2][i+1]]); xs.push(c[2][i]); ys.push(c[2][i+1]); }
+  return {cx:c[0],cy:c[1],p:p,x0:Math.min.apply(0,xs),y0:Math.min.apply(0,ys),x1:Math.max.apply(0,xs),y1:Math.max.apply(0,ys),a:0}; });
+var ripples=[], S=1, raf=0, vis=false, beats=0, idleT=0, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SPEED=520, DUR=2.6, FREQ=1.7;
+function fit(){ var w=cv.parentElement.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2); cv.style.height=(w*IH/IW)+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(w*IH/IW*dpr); S=cv.width/IW; draw(); }
+if(window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentElement); else window.addEventListener('resize',fit);
+function inside(px,py,poly){ var r=false; for(var i=0,j=poly.length-1;i<poly.length;j=i++){ var a=poly[i],b=poly[j]; if((a[1]>py)!==(b[1]>py)&&px<(b[0]-a[0])*(py-a[1])/(b[1]-a[1])+a[0]) r=!r; } return r; }
+function pick(x,y){ for(var i=0;i<cells.length;i++) if(inside(x,y,cells[i].p)) return i; return -1; }
+var actx=null;
+function thump(f,v){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime; o.type='sine'; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.5,t+.5); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+.7); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.75); }catch(e){} }
+function pulse(x,y,strong,idx){ var c=idx>=0?cells[idx]:null; ripples.push({x:c?c.cx:x,y:c?c.cy:y,t0:performance.now()/1000,k:strong}); if(ripples.length>8) ripples.shift(); kick(); }
+function amp(c,now){ var s=0; for(var i=0;i<ripples.length;i++){ var r=ripples[i],d=Math.hypot(c.cx-r.x,c.cy-r.y),tau=now-r.t0-d/SPEED; if(tau<0||tau>DUR) continue; s+=r.k*Math.exp(-tau*2.6)*Math.sin(tau*Math.PI*2*FREQ)*Math.exp(-d/900); } return s; }
+function draw(){
+  if(!ready) return; var now=performance.now()/1000, live=false;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height);
+  var act=[]; for(var i=0;i<cells.length;i++){ var a=amp(cells[i],now); cells[i].a=a; if(Math.abs(a)>.004){ act.push(cells[i]); } }
+  ripples=ripples.filter(function(r){ return now-r.t0<DUR+3.5; }); live=ripples.length>0;
+  act.sort(function(p,q){ return Math.abs(p.a)-Math.abs(q.a); });
+  act.forEach(function(c){
+    var sc=1+.16*c.a, cxp=c.cx*S, cyp=c.cy*S;
+    ctx.save(); ctx.beginPath();
+    c.p.forEach(function(p,i){ var x=(c.cx+(p[0]-c.cx)*sc)*S, y=(c.cy+(p[1]-c.cy)*sc)*S; if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y); }); ctx.closePath();
+    ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=Math.abs(c.a)*28*S; ctx.fillStyle='#000'; ctx.fill(); ctx.shadowBlur=0; ctx.clip();
+    ctx.translate(cxp,cyp); ctx.scale(sc,sc); ctx.translate(-cxp,-cyp);
+    ctx.drawImage(img,c.x0-2,c.y0-2,c.x1-c.x0+4,c.y1-c.y0+4,(c.x0-2)*S,(c.y0-2)*S,(c.x1-c.x0+4)*S,(c.y1-c.y0+4)*S);
+    ctx.setTransform(1,0,0,1,0,0);
+    var w=Math.max(0,c.a); if(w>0){ ctx.globalCompositeOperation='lighter'; ctx.fillStyle='rgba(255,236,255,'+Math.min(.5,w*.34)+')'; ctx.fillRect(c.x0*S-30,c.y0*S-30,(c.x1-c.x0)*S+60,(c.y1-c.y0)*S+60); ctx.globalCompositeOperation='source-over'; }
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); c.p.forEach(function(p,i){ var x=(c.cx+(p[0]-c.cx)*sc)*S, y=(c.cy+(p[1]-c.cy)*sc)*S; if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y); }); ctx.closePath();
+    ctx.strokeStyle='rgba(255,222,240,'+Math.min(.9,Math.abs(c.a)*.9)+')'; ctx.lineWidth=Math.max(1.5,2.5*S); ctx.stroke(); ctx.restore();
+  });
+  /* 동심원 */
+  ripples.forEach(function(r){ var tt=now-r.t0, rad=tt*SPEED, al=Math.max(0,1-tt/DUR)*.65*r.k; if(al<=0) return;
+    for(var k=0;k<3;k++){ var rr=rad-k*46; if(rr<=0) continue; ctx.beginPath(); ctx.arc(r.x*S,r.y*S,rr*S,0,6.2832); ctx.strokeStyle='rgba(255,240,250,'+(al*(1-k*.3))+')'; ctx.lineWidth=(3.2-k)*S*1.4; ctx.stroke(); } });
+  return live;
+}
+function loop(){ raf=0; if(!vis||!ready) return; var live=draw(); idleT-= (1/60); if(!reduce&&!live&&performance.now()>nextIdle){ var i=Math.floor(Math.random()*cells.length); pulse(0,0,.45,i); nextIdle=performance.now()+7000+Math.random()*5000; live=true; } raf=requestAnimationFrame(loop); }
+var nextIdle=performance.now()+3500;
+function kick(){ if(!raf&&vis&&ready) raf=requestAnimationFrame(loop); }
+var host=$('gm-pulse');
+if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting&&!host.hidden; if(vis) kick(); },{rootMargin:'100px'}).observe(host); } else { vis=true; }
+function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*IW,y:(e.clientY-r.top)/r.height*IH}; }
+cv.addEventListener('pointerdown',function(e){ e.preventDefault(); var p=pos(e), i=pick(p.x,p.y);
+  beats++; $('pl-count').textContent=beats+'번의 박동';
+  pulse(p.x,p.y,1,i); thump(i>=0?70+(i*37%60):50,.32); $('pl-hint').style.opacity='0'; });
+cv.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); var i=Math.floor(Math.random()*cells.length); beats++; $('pl-count').textContent=beats+'번의 박동'; pulse(0,0,1,i); thump(80,.32); } });
+
+/* 놀이마당 탭 */
+var tabs=document.querySelectorAll('.ws-gt'), panels={pulse:$('gm-pulse'),bubble:$('gm-bubble'),prime:$('gm-prime'),tremor:$('gm-tremor'),clover:$('gm-clover')};
+var DESC={clover:'<b>네잎클로버 찾기</b> · 「행복한 바람」 속 수많은 클로버 사이에 네잎클로버가 숨어 있어요. 찾아서 누르면 반투명한 초록색으로 물듭니다.',tremor:'<b>흔들리는 육각형</b> · 작품 속 모든 육각형이 가만히 있지 않고 떨고 있어요. 마우스를 가까이 가져가면 더 심하게 흔들리고, 누르면 흔들림이 파도처럼 번져 나갑니다.',prime:'<b>소수 별</b> · 그림 앞으로 물방울이 떠오릅니다. 마우스로 터뜨리면 소수(1과 자기 자신으로만 나누어지는 수)가 하나씩 나타나 그림에 찍혀요. 2, 3, 5, 7… 순서대로 별자리를 만들어 보세요.',bubble:'<b>물방울 소용돌이</b> · 가운데 동그라미 위에서 마우스를 빙글빙글 돌려 보세요. 작품이 돌아가며 물방울을 뿜어냅니다. 손가락으로 돌려도 됩니다.',pulse:'<b>우주의 박동</b> · 작품 속 육각형 한 칸을 눌러 보세요. 박동이 동심원처럼 번져 나가며 옆 칸들이 차례로 물결칩니다.'};
+Array.prototype.forEach.call(tabs,function(t){ t.addEventListener('click',function(){ var k=t.getAttribute('data-g');
+  Array.prototype.forEach.call(tabs,function(x){ x.setAttribute('aria-selected',String(x===t)); });
+  for(var n in panels) panels[n].hidden=(n!==k);
+  document.querySelector('.ws-gdesc').innerHTML=DESC[k];
+  document.dispatchEvent(new CustomEvent('gm',{detail:k})); if(k==='pulse'){ fit(); vis=true; kick(); } else vis=false; }); });
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('bb-cv'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var IW=1400, IH=1036, CX=715, CY=790, R=250, HR=290;
+var img=new Image(), disc=null, ready=false, S=1;
+img.onload=function(){ makeDisc(); ready=true; fit(); kick(); };
+img.onerror=function(){ $('bb-hint').textContent='작품 이미지를 불러오지 못했어요'; };
+img.src='img/bub.jpg';
+function makeDisc(){
+  disc=document.createElement('canvas'); disc.width=disc.height=2*R; var g=disc.getContext('2d');
+  g.drawImage(img,CX-R,CY-R,2*R,2*R,0,0,2*R,2*R);
+  g.globalCompositeOperation='destination-in';
+  var rg=g.createRadialGradient(R,R,0,R,R,R); rg.addColorStop(0,'#000'); rg.addColorStop(.86,'#000'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=rg; g.fillRect(0,0,2*R,2*R);
+}
+var theta=0, omega=.15, base=.15, lastAng=null, lastT=0, hot=false, parts=[], total=0, vis=false, raf=0, last=0, acc=0;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){ var w=cv.parentElement.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2); cv.style.height=(w*IH/IW)+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(w*IH/IW*dpr); S=cv.width/IW; render(); }
+if(window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentElement); else window.addEventListener('resize',fit);
+function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*IW,y:(e.clientY-r.top)/r.height*IH}; }
+function wrap(a){ while(a>Math.PI) a-=2*Math.PI; while(a<-Math.PI) a+=2*Math.PI; return a; }
+function kick(){ if(!raf&&vis&&ready) raf=requestAnimationFrame(loop); }
+function onMove(e){
+  var p=pos(e), dx=p.x-CX, dy=p.y-CY, d=Math.hypot(dx,dy), now=performance.now();
+  hot=d<HR; if(!hot){ lastAng=null; return; }
+  var ang=Math.atan2(dy,dx);
+  if(lastAng!==null&&d>18){ var da=wrap(ang-lastAng), dt=Math.max(.008,(now-lastT)/1000), w=Math.min(1,d/(R*.45));
+    var tgt=Math.max(-16,Math.min(16,da/dt*w)); omega+=(tgt-omega)*.22; }
+  lastAng=ang; lastT=now; kick();
+}
+cv.addEventListener('pointermove',onMove);
+cv.addEventListener('pointerdown',function(e){ onMove(e); });
+cv.addEventListener('pointerleave',function(){ hot=false; lastAng=null; });
+$('bb-spin').addEventListener('click',function(){ omega=(omega<0?-1:1)*11; kick(); });
+function spawn(n,sgn,sp){
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, rr=R*(.8+Math.random()*.22), x=CX+Math.cos(a)*rr, y=CY+Math.sin(a)*rr;
+    var out=60+Math.random()*140*Math.min(1,sp/8), tang=sgn*(40+Math.random()*120)*Math.min(1,sp/8);
+    var big=Math.random()<.12, s=big?(14+Math.random()*16):(4+Math.random()*9);
+    parts.push({x:x,y:y,vx:Math.cos(a)*out-Math.sin(a)*tang,vy:Math.sin(a)*out+Math.cos(a)*tang-30-Math.random()*50,r:s,t:0,life:1.6+Math.random()*2.2,ph:Math.random()*6.28,w:.8+Math.random()*1.6});
+    total++;
+  }
+  if(parts.length>520) parts.splice(0,parts.length-520);
+  $('bb-count').textContent='물방울 '+total.toLocaleString()+'개';
+}
+function step(dt){
+  var sgn=omega<0?-1:1;
+  omega+=(sgn*base-omega)*(1-Math.exp(-dt*(hot?.5:1.1)));
+  theta+=omega*dt;
+  var sp=Math.abs(omega);
+  if(sp>1.6&&!reduce){ acc+=dt*Math.min(170,(sp-1.2)*17); var n=Math.floor(acc); if(n>0){ acc-=n; spawn(n,sgn,sp); } }
+  for(var i=parts.length-1;i>=0;i--){ var p=parts[i]; p.t+=dt; if(p.t>p.life){ parts.splice(i,1); continue; }
+    p.vy-=26*dt; p.vx*=Math.exp(-dt*.7); p.vy*=Math.exp(-dt*.5);
+    p.x+=(p.vx+Math.sin(p.t*p.w*3+p.ph)*14)*dt; p.y+=p.vy*dt; }
+}
+function bubble(p){
+  var k=p.t/p.life, fade=k<.7?1:Math.max(0,1-(k-.7)/.3), pop=k>.9?1+(k-.9)*3:1, r=p.r*pop*S, x=p.x*S, y=p.y*S;
+  ctx.globalAlpha=.9*fade;
+  ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fillStyle='rgba(235,250,255,.12)'; ctx.fill();
+  ctx.lineWidth=Math.max(1,r*.12); ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,r*.68,3.7,5.0); ctx.lineWidth=Math.max(1,r*.1); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x-r*.35,y-r*.38,Math.max(.8,r*.13),0,6.2832); ctx.fillStyle='rgba(255,255,255,.95)'; ctx.fill();
+  ctx.globalAlpha=1;
+}
+function render(){
+  if(!ready) return;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height);
+  var sp=Math.abs(omega);
+  function drawDisc(th,al){ ctx.save(); ctx.globalAlpha=al; ctx.translate(CX*S,CY*S); ctx.rotate(th); ctx.drawImage(disc,-R*S,-R*S,2*R*S,2*R*S); ctx.restore(); }
+  drawDisc(theta,1);
+  if(sp>3){ drawDisc(theta-omega*.018,.35); drawDisc(theta-omega*.036,.18); }
+  if(hot){ ctx.beginPath(); ctx.arc(CX*S,CY*S,(R+10)*S,0,6.2832); ctx.strokeStyle='rgba(255,255,255,'+(.25+Math.min(.35,sp*.03))+')'; ctx.lineWidth=2*S; ctx.setLineDash([6*S,10*S]); ctx.lineDashOffset=-theta*40*S; ctx.stroke(); ctx.setLineDash([]); }
+  for(var i=0;i<parts.length;i++) bubble(parts[i]);
+}
+function loop(now){ raf=0; if(!vis||!ready) return; var t=now/1000, dt=Math.min(.05,last?t-last:.016); last=t; step(dt); render(); raf=requestAnimationFrame(loop); }
+var host=$('gm-bubble');
+if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting&&!host.hidden; if(!vis) last=0; kick(); },{rootMargin:'100px'}).observe(host); } else vis=true;
+document.addEventListener('gm',function(e){ if(e.detail==='bubble'){ host.hidden=false; fit(); vis=true; last=0; kick(); } else { vis=false; } });
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('pr-cv'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var IW=1400, IH=1121, S=1;
+var img=new Image(), ready=false;
+var stamp=document.createElement('canvas'); stamp.width=IW; stamp.height=IH; var sg=stamp.getContext('2d');
+img.onload=function(){ ready=true; fit(); kick(); };
+img.onerror=function(){ $('pr-hint').textContent='작품 이미지를 불러오지 못했어요'; };
+img.src='img/prime.jpg'; try{ document.fonts.load('300 40px "IBM Plex Mono"'); }catch(e){}
+var bubbles=[], drops=[], pops=[], found=0, nextN=1, vis=false, raf=0, last=0, spawnT=0, mouse={x:-999,y:-999}, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function isPrime(n){ if(n<2) return false; for(var i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function nextPrime(){ nextN++; while(!isPrime(nextN)) nextN++; return nextN; }
+var COLS=['#fff6d8','#bff3ff','#ffd9a0','#ffe2f4','#d9ffc9'];
+function fit(){ var w=cv.parentElement.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2); cv.style.height=(w*IH/IW)+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(w*IH/IW*dpr); S=cv.width/IW; }
+if(window.ResizeObserver) new ResizeObserver(function(){ fit(); }).observe(cv.parentElement); else window.addEventListener('resize',fit);
+function kick(){ if(!raf&&vis&&ready) raf=requestAnimationFrame(loop); }
+function spawn(){ if(bubbles.length>=15) return; var r=20+Math.random()*30; bubbles.push({x:r+Math.random()*(IW-2*r),y:IH+r,r:r,vy:46+Math.random()*60,ph:Math.random()*6.28,w:.7+Math.random()*1.2,t:0}); }
+function stampNum(n,x,y,size,col,rot){ sg.save(); sg.translate(x,y); sg.rotate(rot); sg.font='300 '+size+'px "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace'; sg.textAlign='center'; sg.textBaseline='middle';
+  sg.lineJoin='round'; sg.lineWidth=Math.max(2,size*.09); sg.strokeStyle='rgba(6,8,20,.72)'; sg.strokeText(n,0,0);
+  sg.shadowColor=col; sg.shadowBlur=size*.45; sg.fillStyle=col; sg.fillText(n,0,0); sg.restore(); }
+function pop(b){
+  var n=nextPrime(); found++;
+  var size=26+Math.random()*26+Math.min(12,String(n).length*3), x=Math.max(size,Math.min(IW-size,b.x)), y=Math.max(size,Math.min(IH-size,b.y));
+  pops.push({n:n,x:x,y:y,size:size,col:COLS[(Math.random()*COLS.length)|0],rot:(Math.random()-.5)*.5,t:0});
+  for(var i=0;i<16;i++){ var a=Math.random()*6.28,s=60+Math.random()*180; drops.push({x:b.x,y:b.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,r:2+Math.random()*4,t:0,life:.6+Math.random()*.5}); }
+  $('pr-count').textContent='찾은 소수 '+found+'개 · 가장 큰 소수 '+n;
+  $('pr-hint').style.opacity='0';
+}
+function hit(x,y){ for(var i=bubbles.length-1;i>=0;i--){ var b=bubbles[i]; if(Math.hypot(x-b.x,y-b.y)<=b.r+8){ bubbles.splice(i,1); pop(b); return true; } } return false; }
+function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*IW,y:(e.clientY-r.top)/r.height*IH}; }
+cv.addEventListener('pointermove',function(e){ var p=pos(e); mouse.x=p.x; mouse.y=p.y; var over=false; for(var i=0;i<bubbles.length;i++) if(Math.hypot(p.x-bubbles[i].x,p.y-bubbles[i].y)<=bubbles[i].r+8) over=true; cv.style.cursor=over?'pointer':'default'; });
+cv.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; });
+cv.addEventListener('pointerdown',function(e){ var p=pos(e); mouse.x=p.x; mouse.y=p.y; hit(p.x,p.y); });
+$('pr-reset').addEventListener('click',function(){ sg.clearRect(0,0,IW,IH); found=0; nextN=1; bubbles.length=0; pops.length=0; drops.length=0; $('pr-count').textContent='찾은 소수 0개'; $('pr-hint').style.opacity='1'; });
+var dl=null;
+if(window.claude&&window.claude.use){ window.claude.use('downloads').then(function(m){ dl=m; if(!m) $('pr-save').hidden=true; }).catch(function(){ $('pr-save').hidden=true; }); } else $('pr-save').hidden=true;
+$('pr-save').addEventListener('click',function(){ if(!dl||!ready) return; var oc=document.createElement('canvas'); oc.width=IW; oc.height=IH; var og=oc.getContext('2d'); og.drawImage(img,0,0,IW,IH); og.drawImage(stamp,0,0);
+  try{ oc.toBlob(function(b){ if(!b){ $('pr-save').hidden=true; return; } dl.save({filename:'prime-universe.png',data:b}).catch(function(){}); },'image/png'); }catch(e){ $('pr-save').hidden=true; } });
+function bubbleDraw(b,hov){
+  var x=b.x*S,y=b.y*S,r=b.r*S*(hov?1.1:1);
+  var g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r); g.addColorStop(0,'rgba(255,255,255,.34)'); g.addColorStop(.7,'rgba(190,230,255,.12)'); g.addColorStop(1,'rgba(255,255,255,.3)');
+  ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fillStyle=g; ctx.fill(); ctx.lineWidth=Math.max(1.5,r*.07); ctx.strokeStyle=hov?'rgba(255,255,255,1)':'rgba(255,255,255,.85)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,r*.74,3.6,4.9); ctx.lineWidth=Math.max(1.2,r*.07); ctx.strokeStyle='rgba(255,255,255,.8)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x-r*.38,y-r*.4,Math.max(1.2,r*.1),0,6.2832); ctx.fillStyle='rgba(255,255,255,.95)'; ctx.fill();
+  ctx.font='600 '+Math.round(r*.7)+'px "IBM Plex Mono",ui-monospace,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='rgba(255,255,255,.55)'; ctx.fillText('?',x,y+r*.05);
+}
+function loop(now){
+  raf=0; if(!vis||!ready) return; var t=now/1000, dt=Math.min(.05,last?t-last:.016); last=t;
+  spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=reduce?1.6:.7+Math.random()*.8; }
+  for(var i=bubbles.length-1;i>=0;i--){ var b=bubbles[i]; b.t+=dt; b.y-=b.vy*dt; b.x+=Math.sin(b.t*b.w+b.ph)*22*dt; if(b.y<-b.r-10) bubbles.splice(i,1); }
+  for(var j=drops.length-1;j>=0;j--){ var d=drops[j]; d.t+=dt; if(d.t>d.life){ drops.splice(j,1); continue; } d.vy+=240*dt; d.x+=d.vx*dt; d.y+=d.vy*dt; }
+  for(var k=pops.length-1;k>=0;k--){ var p=pops[k]; p.t+=dt; if(p.t>.55){ stampNum(p.n,p.x,p.y,p.size,p.col,p.rot); pops.splice(k,1); } }
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height); ctx.drawImage(stamp,0,0,cv.width,cv.height);
+  pops.forEach(function(p){ var u=p.t/.55, e=1-Math.pow(1-u,3), sc=.4+e*(1+.35*Math.sin(u*3.14)), al=Math.min(1,u*3);
+    ctx.save(); ctx.globalAlpha=al; ctx.translate(p.x*S,p.y*S); ctx.rotate(p.rot); ctx.scale(S*sc,S*sc); ctx.font='300 '+p.size+'px "IBM Plex Mono",ui-monospace,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.lineWidth=Math.max(2,p.size*.09); ctx.strokeStyle='rgba(6,8,20,.72)'; ctx.strokeText(p.n,0,0); ctx.shadowColor=p.col; ctx.shadowBlur=p.size*.9; ctx.fillStyle=p.col; ctx.fillText(p.n,0,0); ctx.restore();
+    ctx.beginPath(); ctx.arc(p.x*S,p.y*S,(20+u*70)*S,0,6.2832); ctx.strokeStyle='rgba(255,255,255,'+(.8*(1-u))+')'; ctx.lineWidth=2.5*S; ctx.stroke(); });
+  bubbles.forEach(function(b){ bubbleDraw(b,Math.hypot(mouse.x-b.x,mouse.y-b.y)<=b.r+8); });
+  drops.forEach(function(d){ ctx.globalAlpha=Math.max(0,1-d.t/d.life); ctx.beginPath(); ctx.arc(d.x*S,d.y*S,d.r*S,0,6.2832); ctx.fillStyle='rgba(235,250,255,.9)'; ctx.fill(); ctx.globalAlpha=1; });
+  raf=requestAnimationFrame(loop);
+}
+var host=$('gm-prime');
+if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting&&!host.hidden; if(!vis) last=0; kick(); },{rootMargin:'100px'}).observe(host); } else vis=true;
+document.addEventListener('gm',function(e){ if(e.detail==='prime'){ host.hidden=false; fit(); vis=true; last=0; kick(); } else { vis=false; } });
+})();
+</script>
+<script>
+(function(){
+var CELLS=[[616,788,[646,749,659,782,632,831,578,820,576,776,609,746]],[369,414,[337,365,388,375,418,414,418,454,386,462,339,443,314,399,316,391]],[460,730,[495,699,502,732,465,770,456,772,420,753,428,709,459,691]],[583,219,[548,185,569,172,577,171,598,187,620,251,618,273,594,264,550,226]],[460,444,[419,413,470,411,507,442,503,460,485,476,452,478,420,453]],[347,544,[405,524,403,536,386,572,347,590,335,590,290,564,301,512,380,501]],[572,353,[601,329,611,345,612,375,549,384,532,354,546,320]],[630,708,[607,674,625,669,637,670,668,686,666,724,649,745,612,744,586,716]],[750,585,[783,584,783,602,750,617,739,616,723,606,719,579,734,550,766,560]],[485,578,[466,549,491,542,510,585,507,616,500,616,479,606,456,569,455,561]],[500,768,[532,737,540,767,502,798,474,801,459,798,462,772,503,732]],[331,479,[389,464,378,500,300,511,281,502,278,496,276,467,334,444,345,445]],[462,608,[449,567,472,567,480,570,502,617,500,623,465,651,436,638,431,631,426,595]],[566,570,[539,539,552,530,570,538,602,576,603,589,576,604,567,603,542,590,538,583]],[629,212,[648,178,662,199,662,205,643,244,621,251,600,229,600,188]],[925,508,[957,456,963,469,961,501,953,535,919,559,886,547,883,524,904,479,921,465]],[262,286,[246,246,262,247,292,292,294,320,253,320,228,275]],[804,427,[772,404,800,394,832,396,841,437,820,461,789,461,767,433]],[283,358,[301,321,309,327,335,361,335,367,313,394,260,394,231,361,231,354,254,322]],[411,287,[455,292,442,317,404,331,377,313,368,283,388,249,430,246,455,285]],[696,614,[716,583,722,600,719,628,698,644,673,638,670,634,670,609,692,586]],[417,492,[393,462,422,455,451,478,442,528,407,526,382,503,384,482]],[821,598,[853,574,862,593,858,608,828,625,815,628,788,624,784,583,832,568]],[217,399,[227,358,257,392,257,399,238,437,198,439,183,406,184,387,192,360]],[708,762,[711,725,731,738,737,752,737,773,727,792,689,794,681,783,679,748,704,726]],[799,558,[766,553,780,532,832,545,832,567,817,581,782,582,767,562]],[442,355,[396,350,404,333,444,319,487,350,489,357,482,375,471,381,429,387,399,361]],[504,330,[542,324,530,352,492,353,463,333,465,319,508,303,524,309]],[362,340,[327,320,348,309,362,308,401,329,401,341,387,371,337,364,326,348]],[669,661,[695,645,685,676,674,685,640,673,650,654,665,638]],[685,712,[686,681,702,694,706,724,685,743,678,745,667,724,668,695,671,687]],[704,554,[718,581,692,585,678,567,677,540,694,526,721,525,733,552]],[293,446,[303,427,314,441,315,451,272,466,276,439,296,427]],[465,310,[487,316,462,329,458,329,445,319,455,293,470,292,485,306]],[710,318,[665,271,699,267,749,309,760,338,757,373,722,367,658,317,657,305]],[598,844,[569,829,575,822,628,832,632,839,630,846,606,865,586,866,578,858]],[585,677,[599,643,607,653,607,673,585,713,564,704,563,678,588,643]],[596,404,[629,392,630,399,613,423,581,430,566,427,562,417,583,381,614,376]],[641,275,[638,246,643,246,663,270,656,307,640,302,619,277,621,256]],[577,307,[554,292,597,290,606,308,602,327,546,318]],[637,422,[630,400,657,409,651,438,640,446,634,446,616,423,616,417]],[410,557,[407,527,422,528,426,546,425,562,414,587,388,573]],[404,623,[426,603,431,637,397,649,374,643,385,614,401,592]],[414,793,[384,778,415,757,422,756,443,794,446,814,438,821,392,818,388,812]],[851,455,[874,440,876,448,872,464,847,476,838,473,825,461,827,454,844,435]],[514,523,[525,508,534,534,515,541,507,541,495,525,498,507]],[517,557,[494,526,537,537,538,588,511,586,492,543]],[529,494,[486,476,502,461,560,467,565,496,555,528,537,536,496,506]],[569,742,[608,742,607,747,573,776,541,762,534,734,564,707,586,717]],[669,586,[689,582,689,589,672,607,651,597,650,581,659,569,678,569]],[685,437,[698,410,718,433,717,444,708,463,701,468,670,464,652,441,658,408]],[643,516,[650,497,660,508,659,528,654,532,628,533,625,510,638,497]],[748,466,[787,460,772,497,724,498,713,480,714,454,720,437,767,434]],[365,663,[332,635,341,634,395,650,392,686,372,692,356,691,333,649]],[458,252,[448,215,456,217,472,238,486,275,456,286,434,251,434,242]],[531,703,[562,679,562,708,532,735,505,731,498,698,529,672]],[448,386,[468,386,446,399,433,399,426,392,426,388,460,367]],[888,497,[901,479,913,498,913,503,885,523,869,517,875,469]],[410,225,[449,204,446,221,432,245,386,248,371,217,371,212]],[750,524,[770,500,778,533,764,556,734,547,722,525,724,499]],[470,512,[482,477,496,507,492,538,463,548,444,529,452,479]],[627,576,[655,568,649,581,624,593,609,591,603,584,603,573,625,558]],[639,379,[636,351,641,352,653,373,657,405,632,398,619,382,619,374]],[456,844,[442,833,459,828,468,830,465,863,451,859,441,838]],[773,761,[732,737,757,725,793,729,814,775,792,796,759,800,747,779]],[390,594,[395,576,409,587,409,591,398,609,382,613,375,609,372,598,383,574]],[595,532,[565,498,621,510,628,534,624,558,603,572,598,571,557,529]],[482,673,[472,646,492,651,502,682,503,693,499,697,477,694,463,686,464,652]],[460,816,[483,801,483,815,467,827,445,832,436,829,435,823,453,804]],[561,402,[580,382,579,402,561,425,543,421,549,386]],[704,247,[665,201,694,187,728,200,757,270,757,290,751,306,712,298,664,270,644,239]],[619,329,[607,310,632,320,636,343,609,342,603,328]],[649,336,[639,304,655,309,666,357,656,370,651,370,637,344,633,316]],[794,644,[768,636,788,626,813,629,817,653,797,663,783,662,774,655]],[359,597,[377,578,373,607,361,612,340,609,341,593]],[665,757,[664,728,669,728,678,747,680,784,660,783,648,752,648,746]],[406,667,[421,644,417,676,404,691,394,691,393,675,398,649]],[733,627,[746,620,746,633,741,643,723,640,720,620,723,610]],[570,257,[593,284,556,270,548,248,547,228,583,247,592,260]],[540,612,[511,588,539,589,572,605,571,624,551,640,543,642,509,614]],[436,664,[419,652,423,648,435,647,450,652,458,672,436,681,423,679,419,675]],[634,603,[627,620,617,609,620,597,649,583,645,614]],[771,700,[775,677,795,693,793,714,772,723,758,724,749,701,749,692,756,678]],[505,260,[478,243,485,237,505,236,526,254,531,273,525,285,487,274]],[424,183,[405,157,420,155,431,158,450,180,449,202,441,207,415,208,401,195]],[758,655,[746,634,767,638,772,675,756,677,744,650]],[778,356,[793,334,797,337,800,363,794,369,761,381,758,368,761,340]],[806,514,[795,479,799,479,811,489,828,510,839,530,835,543,780,530,777,517]],[658,619,[650,599,669,608,668,636,662,639,647,631,646,612]],[648,476,[646,442,652,442,669,463,673,509,663,508,621,486,618,466]],[866,424,[895,424,879,438,842,434,838,415,871,411,895,419]],[721,667,[697,645,719,632,742,645,755,676,749,691,706,693,688,682,686,675]],[349,248,[385,246,384,256,367,285,332,280,310,249,315,234,328,217,367,211]],[675,335,[661,318,672,318,692,335,691,344,667,353]],[589,476,[578,449,588,450,616,467,619,484,596,502,572,498,566,492,562,465]],[768,622,[787,626,769,635,748,633,747,618,783,604]],[611,445,[586,431,616,424,638,449,637,464,613,464,582,447]],[435,687,[462,673,462,689,431,707,405,696,413,678,448,670]],[695,496,[670,466,706,473,723,498,720,523,704,524,677,513,667,485]],[737,404,[759,377,771,404,764,433,722,436,701,411,701,405,722,369]],[594,607,[619,593,615,607,592,624,572,624,574,605,599,590]],[653,550,[677,567,657,568,627,557,629,535,663,531,676,543]],[728,709,[725,681,733,682,747,695,754,726,736,736,725,735,710,724,704,707,703,695]],[442,546,[423,529,442,529,462,548,462,553,447,569,421,538]],[564,651,[590,626,590,639,563,677,534,671,548,642,571,625]],[880,565,[852,511,881,524,936,580,927,603,884,609,864,597,833,566,833,546]],[674,524,[661,509,676,511,691,523,691,528,678,538,667,535,660,528]],[615,292,[594,266,618,276,637,296,638,304,632,317,606,307,594,286]],[427,572,[421,594,416,591,414,569,425,553,442,556,439,577,429,591]],[865,491,[873,467,882,501,874,511,864,514,852,508,848,476]],[863,405,[833,399,863,387,872,388,887,400,891,414,888,420,836,413]],[359,787,[332,762,340,761,382,777,387,809,352,809,337,790]],[832,646,[816,628,832,626,845,633,849,644,846,663,832,666,820,663]],[615,501,[638,492,625,509,610,513,594,512,593,504,621,487]],[207,316,[226,274,249,311,252,323,230,357,190,359,167,328,163,312,183,273]],[851,374,[878,363,868,386,825,395,819,389,819,384,859,348,866,350]],[285,596,[318,586,310,609,278,623,273,623,257,612,261,581,276,569]],[330,165,[373,174,344,207,301,198,287,156,316,123,359,132]],[268,208,[304,219,276,245,240,234,232,197,260,171,296,182]],[507,160,[554,165,526,203,480,198,460,155,488,117,534,122]],[445,128,[477,135,455,159,423,153,413,121,435,97,467,103]]];
+var IW=1288, IH=1032;
+var $=function(i){return document.getElementById(i)};
+var cv=$('sk-cv'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var img=new Image(), ready=false, S=1;
+img.onload=function(){ ready=true; fit(); kick(); };
+img.onerror=function(){ $('sk-hint').textContent='작품 이미지를 불러오지 못했어요'; };
+img.src='img/tremor.jpg';
+var cells=CELLS.map(function(c,k){ var p=[],xs=[],ys=[]; for(var i=0;i<c[2].length;i+=2){ p.push([c[2][i],c[2][i+1]]); xs.push(c[2][i]); ys.push(c[2][i+1]); }
+  var x0=Math.min.apply(0,xs)-3,y0=Math.min.apply(0,ys)-3,x1=Math.max.apply(0,xs)+3,y1=Math.max.apply(0,ys)+3;
+  return {cx:c[0],cy:c[1],p:p,x0:x0,y0:y0,w:x1-x0,h:y1-y0,ph:[Math.random()*6.28,Math.random()*6.28,Math.random()*6.28],f:[10+Math.random()*7,11+Math.random()*7,8+Math.random()*6]}; });
+var ripples=[], mouse={x:-999,y:-999}, vis=false, raf=0, last=0, hits=0, SPEED=480, DUR=3.2;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){ var w=cv.parentElement.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2); cv.style.height=(w*IH/IW)+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(w*IH/IW*dpr); S=cv.width/IW; }
+if(window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentElement); else window.addEventListener('resize',fit);
+function kick(){ if(!raf&&vis&&ready) raf=requestAnimationFrame(loop); }
+function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*IW,y:(e.clientY-r.top)/r.height*IH}; }
+cv.addEventListener('pointermove',function(e){ var p=pos(e); mouse.x=p.x; mouse.y=p.y; });
+cv.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; });
+var actx=null;
+function thump(f){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime; o.type='triangle'; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*.45,t+.35); g.gain.setValueAtTime(.22,t); g.gain.exponentialRampToValueAtTime(.0001,t+.5); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.55); }catch(e){} }
+cv.addEventListener('pointerdown',function(e){ var p=pos(e); mouse.x=p.x; mouse.y=p.y; ripples.push({x:p.x,y:p.y,t0:performance.now()/1000}); if(ripples.length>6) ripples.shift(); hits++; $('sk-count').textContent='흔든 횟수 '+hits; $('sk-hint').style.opacity='0'; thump(70+Math.random()*50); kick(); });
+function energy(c,now,amp){
+  var e=0.22*amp+0; /* 모든 칸은 항상 조금씩 떨립니다 */
+  var d=Math.hypot(c.cx-mouse.x,c.cy-mouse.y); e+=1.6*amp*Math.exp(-(d*d)/(2*150*150));
+  for(var i=0;i<ripples.length;i++){ var r=ripples[i],dd=Math.hypot(c.cx-r.x,c.cy-r.y),tau=now-r.t0-dd/SPEED; if(tau<0||tau>DUR) continue; e+=3.2*amp*Math.min(1,tau*6)*Math.exp(-tau*1.5)*Math.exp(-dd/1000); }
+  return e;
+}
+function poly(c,m){ ctx.beginPath(); for(var i=0;i<c.p.length;i++){ var x=c.p[i][0]*S,y=c.p[i][1]*S; if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y); } ctx.closePath(); }
+function loop(now){
+  raf=0; if(!vis||!ready) return; var t=now/1000, dt=Math.min(.05,last?t-last:.016); last=t;
+  var amp=reduce?.25:parseFloat($('sk-amp').value);
+  ripples=ripples.filter(function(r){ return performance.now()/1000-r.t0<DUR+2.5; });
+  var tn=performance.now()/1000;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  /* 배경: 가로 띠가 잔잔하게 물결칩니다 */
+  var bands=48, bh=IH/bands;
+  for(var b=0;b<bands;b++){ var y=b*bh, off=Math.sin(y*.045+t*2.2)*.9*amp+Math.sin(y*.11+t*3.1)*.4*amp; ctx.drawImage(img,0,y,IW,bh+1,off*S,y*S,IW*S,(bh+1)*S); }
+  /* 칸 아래 그림자(틈) */
+  ctx.fillStyle='rgba(8,10,22,.62)'; cells.forEach(function(c){ poly(c); ctx.fill(); });
+  var order=[];
+  cells.forEach(function(c){ var e=energy(c,tn,amp); c.e=e; var A=e*5.5;
+    c.dx=A*Math.sin(t*c.f[0]+c.ph[0]); c.dy=A*Math.sin(t*c.f[1]+c.ph[1]); c.rot=A*.0055*Math.sin(t*c.f[2]+c.ph[2]); c.sc=1+e*.012+A*.0016*Math.sin(t*c.f[0]*.7+c.ph[1]); order.push(c); });
+  order.sort(function(a,b){ return a.e-b.e; });
+  order.forEach(function(c){
+    ctx.save();
+    var cx=c.cx*S,cy=c.cy*S;
+    ctx.translate(c.dx*S,c.dy*S); ctx.translate(cx,cy); ctx.rotate(c.rot); ctx.scale(c.sc,c.sc); ctx.translate(-cx,-cy);
+    poly(c); ctx.clip();
+    ctx.drawImage(img,c.x0,c.y0,c.w,c.h,c.x0*S,c.y0*S,c.w*S,c.h*S);
+    ctx.restore();
+    if(c.e>.5){ ctx.save(); ctx.translate(c.dx*S,c.dy*S); ctx.translate(cx,cy); ctx.rotate(c.rot); ctx.scale(c.sc,c.sc); ctx.translate(-cx,-cy); poly(c); ctx.strokeStyle='rgba(255,246,220,'+Math.min(.8,(c.e-.5)*.45)+')'; ctx.lineWidth=Math.max(1,1.6*S); ctx.stroke(); ctx.restore(); }
+  });
+  ripples.forEach(function(r){ var tt=tn-r.t0, rad=tt*SPEED, al=Math.max(0,1-tt/DUR)*.5; if(al<=0) return; ctx.beginPath(); ctx.arc(r.x*S,r.y*S,rad*S,0,6.2832); ctx.strokeStyle='rgba(255,240,215,'+al+')'; ctx.lineWidth=2.4*S; ctx.stroke(); });
+  raf=requestAnimationFrame(loop);
+}
+var host=$('gm-tremor');
+if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting&&!host.hidden; if(!vis) last=0; kick(); },{rootMargin:'100px'}).observe(host); } else vis=true;
+document.addEventListener('gm',function(e){ if(e.detail==='tremor'){ host.hidden=false; fit(); vis=true; last=0; kick(); } else { vis=false; } });
+})();
+</script>
+<script>
+(function(){
+var PTS=[[0.2313,0.315,0.977],[0.4474,0.3167,1.012],[0.1027,0.3539,1.169],[0.3436,0.3519,0.279],[0.5766,0.3874,0.122],[0.9229,0.4102,0.768],[0.6135,0.4662,0.279],[0.7938,0.5856,0.663],[0.8905,0.66,1.169],[0.9081,0.8138,0.052],[0.1333,0.4339,0.52],[0.3728,0.5306,0.9],[0.5371,0.4083,0.15],[0.7952,0.6613,0.7],[0.8361,0.4183,1.05]];
+var IW=1400, IH=1088;
+var $=function(i){return document.getElementById(i)};
+var cv=$('cl-cv'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var img=new Image(), ready=false, S=1;
+img.onload=function(){ ready=true; fit(); kick(); };
+img.onerror=function(){ $('cl-hint').textContent='작품 이미지를 불러오지 못했어요'; };
+img.src='img/wind.jpg';
+var found=PTS.map(function(){ return -1; }), misses=[], hint=null, vis=false, raf=0, last=0, HIT=44;
+function fit(){ var w=cv.parentElement.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2); cv.style.height=(w*IH/IW)+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(w*IH/IW*dpr); S=cv.width/IW; }
+if(window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentElement); else window.addEventListener('resize',fit);
+function kick(){ if(!raf&&vis&&ready) raf=requestAnimationFrame(loop); }
+function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*IW,y:(e.clientY-r.top)/r.height*IH}; }
+function count(){ return found.filter(function(t){ return t>=0; }).length; }
+function status(){ var n=count(); $('cl-count').textContent='찾은 네잎클로버 '+n+' / '+PTS.length; if(n===PTS.length) $('cl-hint').textContent='행운을 모두 찾았어요!'; if(n===PTS.length){ $('cl-hint').style.opacity='1'; } }
+cv.addEventListener('pointerdown',function(e){
+  var p=pos(e), best=-1, bd=1e9;
+  PTS.forEach(function(q,i){ if(found[i]>=0) return; var d=Math.hypot(p.x-q[0]*IW,p.y-q[1]*IH); if(d<HIT&&d<bd){ bd=d; best=i; } });
+  var now=performance.now()/1000;
+  if(best>=0){ found[best]=now; hint=null; $('cl-hint').style.opacity='0'; status(); }
+  else misses.push({x:p.x,y:p.y,t:now});
+  kick();
+});
+$('cl-hintbtn').addEventListener('click',function(){ var rest=[]; PTS.forEach(function(q,i){ if(found[i]<0) rest.push(i); }); if(!rest.length) return; hint={i:rest[(Math.random()*rest.length)|0],t:performance.now()/1000}; kick(); });
+$('cl-reset').addEventListener('click',function(){ found=PTS.map(function(){ return -1; }); misses=[]; hint=null; $('cl-hint').textContent='네잎클로버 '+PTS.length+'개가 숨어 있어요'; $('cl-hint').style.opacity='1'; status(); kick(); });
+function leafPath(L,w){ ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(L*.1,-w*1.1,L*.9,-w*1.45,L,-w*.28); ctx.lineTo(L*.9,0); ctx.lineTo(L,w*.28); ctx.bezierCurveTo(L*.9,w*1.45,L*.1,w*1.1,0,0); ctx.closePath(); }
+function clover(q,t0,now){
+  var u=Math.min(1,(now-t0)/.7), e=1-Math.pow(1-u,3), sc=.3+e*(1+.18*Math.sin(u*3.14)), al=Math.min(1,u*1.6);
+  ctx.save(); ctx.translate(q[0]*IW*S,q[1]*IH*S); ctx.scale(S*sc,S*sc); ctx.rotate(q[2]+(1-e)*.9);
+  ctx.globalAlpha=al;
+  for(var j=0;j<4;j++){ ctx.save(); ctx.rotate(j*Math.PI/2); leafPath(33,16);
+    ctx.fillStyle='rgba(70,200,105,.52)'; ctx.fill(); ctx.lineWidth=1.4; ctx.strokeStyle='rgba(205,255,215,.9)'; ctx.stroke(); ctx.restore(); }
+  var gl=ctx.createRadialGradient(0,0,0,0,0,44); gl.addColorStop(0,'rgba(190,255,200,'+(.5*(1-u)+.12)+')'); gl.addColorStop(1,'rgba(190,255,200,0)'); ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(0,0,44,0,6.2832); ctx.fill();
+  ctx.restore();
+}
+function loop(now){
+  raf=0; if(!vis||!ready) return; var t=now/1000;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height);
+  var tn=performance.now()/1000, active=false;
+  PTS.forEach(function(q,i){ if(found[i]>=0){ clover(q,found[i],tn); if(tn-found[i]<1) active=true; } });
+  misses=misses.filter(function(m){ return tn-m.t<.6; });
+  misses.forEach(function(m){ var u=(tn-m.t)/.6; ctx.beginPath(); ctx.arc(m.x*S,m.y*S,(8+u*26)*S,0,6.2832); ctx.strokeStyle='rgba(255,255,255,'+(.7*(1-u))+')'; ctx.lineWidth=2*S; ctx.stroke(); active=true; });
+  if(hint){ var u=(tn-hint.t); if(u>3.5||found[hint.i]>=0) hint=null; else { var q=PTS[hint.i], r=(70-Math.abs(((u*1.6)%1)*60))*1; ctx.beginPath(); ctx.arc(q[0]*IW*S,q[1]*IH*S,(30+((u*1.4)%1)*60)*S,0,6.2832); ctx.strokeStyle='rgba(255,236,150,'+(.9*(1-((u*1.4)%1)))+')'; ctx.lineWidth=3*S; ctx.stroke(); active=true; } }
+  if(active) raf=requestAnimationFrame(loop);
+}
+var host=$('gm-clover');
+if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ vis=es[0].isIntersecting&&!host.hidden; kick(); },{rootMargin:'100px'}).observe(host); } else vis=true;
+document.addEventListener('gm',function(e){ if(e.detail==='clover'){ host.hidden=false; fit(); vis=true; kick(); } else { vis=false; } });
+status(); $('cl-hint').textContent='네잎클로버 '+PTS.length+'개가 숨어 있어요';
+})();
+</script>
+
+
+
+
+
+
