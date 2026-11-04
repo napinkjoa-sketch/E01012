@@ -1080,7 +1080,7 @@ var hanok=new THREE.Group(); hanok.visible=false; scene.add(hanok);
   function beam(x0,y0,z0,x1,y1,z1,w,h,c){ var dx=x1-x0,dy=y1-y0,dz=z1-z0,l=Math.sqrt(dx*dx+dy*dy+dz*dz); var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),M(c)); m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); m.lookAt(new THREE.Vector3(x1,y1,z1)); hanok.add(m); return m; }
   function interior(a,b,closed){
     var len=b-a, zc=-(a+b)/2;
-    plane(2*WX+2,len,M(0xffffff,planksT(6,len/5)),0,FL,zc,-Math.PI/2);
+    plane(2*WX+2,len,M(0xffffff,planksT(8,len/5)),0,FL,zc,-Math.PI/2);
     /* 천장: 한지빛 맞배 천장 위에 서까래가 물고기 뼈처럼 마루보로 모이고, 둥근 대들보가 가로지릅니다 */
     [-1,1].forEach(function(s){ var cp=box(CL+.2,.16,len,0xf4efe4,s*WX/2,CE+RISE/2,zc); cp.rotation.z=-s*TH; });
     for(var zr=a+.4; zr<b-.2; zr+=.95){
