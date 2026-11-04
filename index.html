@@ -233,6 +233,8 @@ section.page{padding-block:72px 24px;scroll-margin-top:64px}
 .m-case{width:36%;aspect-ratio:9/18.5;border-radius:14% / 7%;background:#10161b;padding:3%;box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .m-case i{width:100%;height:100%;border-radius:11% / 5.5%;background-size:cover}
 .m-case s{position:absolute;left:9%;top:4%;width:30%;aspect-ratio:1;border-radius:22%;background:#10161b;border:2px solid rgba(255,255,255,.25)}
+.m-sheet{height:94%;aspect-ratio:2000/2260}
+.m-sheet img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:0 8px 22px rgba(0,0,0,.22)}
 .m-stk{width:72%;aspect-ratio:1}
 .m-stk i{position:absolute;border-radius:50%;background-size:cover;border:5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .m-stk i:nth-child(1){width:52%;height:52%;left:2%;top:4%;transform:rotate(-8deg)}
@@ -602,6 +604,7 @@ var PRODUCTS = [
   {id:'tote',     name:'캔버스 에코백',   desc:'면 캔버스, 한 면 프린트',       price:19000, mock:'tote'},
   {id:'case',     name:'휴대폰 케이스',   desc:'작품을 가득 채운 하드 케이스',  price:24000, mock:'case', kinds:['painting']},
   {id:'sticker',  name:'스티커 팩',       desc:'원형 스티커 3장',               price:6000,  mock:'sticker'},
+  {id:'sheet',    name:'스티커 시트',     desc:'작품 5점을 누끼로 오려 한 장에 담은 스티커', price:8000, mock:'sheet', only:'inseo'},
   {id:'canvas',   name:'캔버스 액자',     desc:'검은 프레임을 두른 소형 캔버스', price:65000, mock:'canvas'},
   {id:'keyring',  name:'인형 키링',       desc:'작품을 입체 인형으로 만든 키링',  price:15000, mock:'keyring', only:'pinata'}
 ];
@@ -610,7 +613,8 @@ var KIND = {painting:'회화', digital:'3D VR Painting'};
 function productsFor(w){
   return PRODUCTS.filter(function(p){
     if(w.key==='pinata') return p.only==='pinata';
-    if(p.only) return false;
+    if(p.id==='sticker' && /^is\d+$/.test(w.key)) return false;
+    if(p.only) return p.only==='inseo' && /^is\d+$/.test(w.key);
     return !p.kinds || p.kinds.indexOf(w.kind)>=0;
   });
 }
@@ -697,6 +701,7 @@ function mock(kind,w){
     case 'case':     return '<div class="m m-case"><i '+s+'></i><s></s></div>';
     case 'video':    return '<div class="m m-video"><i '+s+'></i><s></s></div>';
     case 'keyring':  return '<div class="m m-key"><u></u><b></b><i '+s+'></i></div>';
+    case 'sheet':    return '<div class="m m-sheet"><img src="img/is-sticker.jpg" alt="최인서 스티커 시트"></div>';
     case 'sticker':  return '<div class="m m-stk"><i '+s+'></i><i '+s+'></i><i '+s+'></i></div>';
     default:         return '<div class="m m-canvas'+land+(w.frame==='thin'?' thin':'')+'"><i '+s+'></i></div>';
   }
