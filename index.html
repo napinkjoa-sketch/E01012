@@ -1018,17 +1018,11 @@ try{ (function(){
     return new THREE.CatmullRomCurve3(pts);
   }
   var cv0=ribCurve(1);
-  var mndGeo=new THREE.SphereGeometry(1.15,14,10), mndMat=new THREE.MeshLambertMaterial({color:col(0xb42a34),emissive:col(0x3c060c)});
   for(var rz=-6; rz<LEN-10; rz+=7.2){
     var rg=new THREE.TubeGeometry(cv0,40,.5+Math.random()*.12,9,false);
     var rm=new THREE.Mesh(rg,ribMat); rm.position.z=-rz; rm.rotation.z=0; var rsc=.98+Math.random()*.05; rm.scale.set(rsc,rsc,1); whaleG.add(rm);
     whaleRibs.push({m:rm,z:-rz,ph:rz*.31});
-    /* 갈비뼈 끝: 붉은 살 속으로 파묻히고, 닿는 자리는 살이 도톰하게 감쌉니다 */
-    [0,1].forEach(function(tt){
-      var ep=cv0.getPoint(tt), tg=cv0.getTangent(tt); if(tt===0) tg.negate();
-      var ex2=ep.x-tg.x*1.5, ey2=ep.y-tg.y*1.5;
-      var md=new THREE.Mesh(mndGeo,mndMat); md.position.set(ex2,ey2+.1,-rz); md.scale.set(1.15,.78,1.7); md.rotation.z=Math.atan2(tg.y,tg.x)-Math.PI/2; whaleG.add(md);
-    });
+    /* 갈비뼈 끝은 붉은 살 속으로 그대로 파묻힙니다 */
   }
   /* 척추: 아치 한가운데, 천장 중앙을 따라 이어지는 척추뼈 */
   var discMat=new THREE.MeshLambertMaterial({color:col(0xd98a86),emissive:col(0x4a1214)});
