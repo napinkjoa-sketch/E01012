@@ -1411,7 +1411,7 @@ cv.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.p
 
 /* 놀이마당 탭 */
 var tabs=document.querySelectorAll('.ws-gt'), panels={pulse:$('gm-pulse'),bubble:$('gm-bubble'),prime:$('gm-prime'),tremor:$('gm-tremor'),clover:$('gm-clover')};
-var DESC={clover:'<b>네잎클로버 찾기</b> · 「행복한 바람」 속 수많은 클로버 사이에 네잎클로버가 숨어 있어요. 찾아서 누르면 반투명한 초록색으로 물듭니다.',tremor:'<b>흔들리는 육각형</b> · 작품 속 모든 육각형이 가만히 있지 않고 떨고 있어요. 마우스를 가까이 가져가면 더 심하게 흔들리고, 누르면 흔들림이 파도처럼 번져 나갑니다.',prime:'<b>소수 별</b> · 그림 앞으로 공기방울이 떠오릅니다. 마우스로 터뜨리면 소수(1과 자기 자신으로만 나누어지는 수)가 하나씩 나타나 그림에 찍혀요. 2, 3, 5, 7… 순서대로 별자리를 만들어 보세요.',bubble:'<b>물방울 소용돌이</b> · 가운데 동그라미 위에서 마우스를 빙글빙글 돌려 보세요. 생명의 씨앗이 나선 운동하며 숨을 쉬듯 공기 방울을 뿜어냅니다.',pulse:'<b>우주의 박동</b> · 작품 속 육각형 한 칸을 눌러 보세요. 박동이 동심원처럼 번져 나가며 옆 칸들이 차례로 물결칩니다.'};
+var DESC={clover:'<b>네잎클로버 찾기</b> · 「행복한 바람」 속 수많은 클로버 사이에 네잎클로버가 숨어 있어요. 찾아서 누르면 반투명한 초록색으로 물듭니다.',tremor:'<b>흔들리는 육각형</b> · 자기만의 우주를 가진 육각형이 심장 박동 치듯 움직이고 있어요. 마우스를 가까이 가져가면 더 심하게 흔들리고, 누르면 하나의 생명체처럼 흔들림이 파도처럼 번져 나갑니다.',prime:'<b>소수 별</b> · 그림 앞으로 공기방울이 떠오릅니다. 마우스로 터뜨리면 소수(1과 자기 자신으로만 나누어지는 수)가 하나씩 나타나 그림에 찍혀요. 2, 3, 5, 7… 순서대로 별자리를 만들어 보세요.',bubble:'<b>물방울 소용돌이</b> · 가운데 동그라미 위에서 마우스를 빙글빙글 돌려 보세요. 생명의 씨앗이 나선 운동하며 숨을 쉬듯 공기 방울을 뿜어냅니다.',pulse:'<b>우주의 박동</b> · 작품 속 육각형 한 칸을 눌러 보세요. 박동이 동심원처럼 번져 나가며 옆 칸들이 차례로 물결칩니다.'};
 Array.prototype.forEach.call(tabs,function(t){ t.addEventListener('click',function(){ var k=t.getAttribute('data-g');
   Array.prototype.forEach.call(tabs,function(x){ x.setAttribute('aria-selected',String(x===t)); });
   for(var n in panels) panels[n].hidden=(n!==k);
