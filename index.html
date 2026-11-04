@@ -124,6 +124,9 @@ a{color:inherit}
 .ft[aria-checked="true"]{background:var(--hero-aqua);border-color:var(--hero-aqua);color:#04202a;padding-left:18px}
 #gallery.nogl .ftabs{top:12px}
 /* 이영조 갤러리: 흰 배경의 동양화 전시실. 화면 위 글자와 버튼은 먹색과 남색으로 바꿉니다 */
+#gallery.whale{--hero:#1a0508;--hero-fg:#fbe9e4;--hero-muted:#d3a39a;--hero-aqua:#ff9d8c;--hero-glass:rgba(32,6,10,.7);--hero-line:rgba(255,170,150,.3)}
+#gallery.whale #intro{background:linear-gradient(to top,rgba(24,4,8,.94) 0%,rgba(24,4,8,.55) 48%,rgba(24,4,8,.08) 100%)}
+#gallery.whale #go,#gallery.whale .hb[aria-pressed="true"]{color:#2a0508}
 #gallery.paper{--hero:#f6f5f1;--hero-fg:#1d1f22;--hero-muted:#5d636a;--hero-aqua:#1f2d6b;--hero-glass:rgba(248,247,243,.88);--hero-line:rgba(30,30,30,.2)}
 #gallery.paper #intro{background:linear-gradient(to top,rgba(246,245,241,.97) 0%,rgba(246,245,241,.72) 50%,rgba(246,245,241,.1) 100%)}
 #gallery.paper #intro p{color:#3b3d40}
@@ -546,6 +549,7 @@ var SEA_ZONES = [
   {name:'은하 너머',     from:170, to:246, tint:0xff9a5c}
 ];
 var PAPER_ZONES = [{name:'앞마당', from:0, to:30, tint:0x7d8a6e},{name:'사랑채', from:30, to:88, tint:0x9a6b3f},{name:'뒷마당', from:88, to:114, tint:0x7d8a6e},{name:'대청마루', from:114, to:200, tint:0x9a6b3f}];
+var WHALE_ZONES = [{name:'입 안쪽', from:0, to:36, tint:0xff7a66},{name:'갈빗대 회랑', from:36, to:96, tint:0xff9a7a},{name:'깊은 뱃속', from:96, to:200, tint:0xff5a5a}];
 var ZONES = SEA_ZONES;
 var JIYOON = [
   {key:'num',     title:'번영',                meta:'8호 · Acrylic on canvas · 2018', kind:'painting', d:14,  side:-1, w:[1800,1785]},
@@ -583,7 +587,7 @@ var INSEO = [
 var GALLERIES = [
   {id:'jiyoon',  artist:'이지윤', theme:'sea', code:'', title:'바닷속에서<br>우주로', works:JIYOON, cover:'th/seed.jpg', intro:'깊은 바다에서 출발해 수면을 지나 우주까지 올라가는 길 위에 이지윤 작가의 작품 14점이 놓여 있습니다.'},
   {id:'youngjo', artist:'이영조', theme:'paper', code:'Y', title:'먹으로 그린<br>우리 강산', works:YOUNGJO, cover:'th/yj3.jpg', intro:'소나무와 바위, 구름 속 산봉우리, 폭포와 고궁의 정자를 먹과 옅은 색으로 그린 이영조 작가의 작품 6점이 한옥의 마당과 마루에 걸려 있습니다.'},
-  {id:'inseo',   artist:'최인서', theme:'sea', code:'I', title:'최인서<br>디지털 갤러리', works:INSEO, cover:'th/is1.jpg', intro:'최인서 작가의 회화 작품 5점이 전시되어 있습니다.'}
+  {id:'inseo',   artist:'최인서', theme:'whale', code:'I', title:'고래 뱃속의<br>붉은 방', works:INSEO, cover:'th/is1.jpg', intro:'최인서 작가의 회화 작품 5점이 전시되어 있습니다.'}
 ];
 var SLOT_D = [14,34,56,80,104,130,158,188];
 var gIdx = 0, WORKS = [], N = 0, hooks = [];
@@ -752,7 +756,7 @@ function setGallery(i){
   $('introEy').textContent='Gallery E01012 · '+g.artist;
   $('introP').textContent=g.intro;
   $('introH').innerHTML=g.title;
-  $('gallery').classList.toggle('paper',g.theme==='paper');
+  $('gallery').classList.toggle('paper',g.theme==='paper'); $('gallery').classList.toggle('whale',g.theme==='whale');
   $('hudTag').textContent=g.artist+' · 3D 디지털 갤러리';
   updateDeck(); renderTabs(); renderArchive(); renderThumbs(); renderProds();
   hooks.forEach(function(f){ f(); });
@@ -845,6 +849,8 @@ function envAt(d){
 }
 var PAPER_C=col(0xe9eeec);
 function paperEnv(){ envC.copy(PAPER_C); return .011; }
+var WHALE_C=col(0x2e070b);
+function whaleEnv(){ envC.copy(WHALE_C); return .032; }
 function canvasTex(w,h,draw){
   var c=document.createElement('canvas'); c.width=w; c.height=h;
   draw(c.getContext('2d'),w,h);
@@ -958,6 +964,79 @@ var rays=[]; for(var ri=0;ri<7;ri++){
 var surfMat=new THREE.MeshBasicMaterial({map:rippleTex,color:0xd6f6ff,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
 var surf=new THREE.Mesh(new THREE.PlaneGeometry(520,520),surfMat);
 surf.rotation.x=-Math.PI/2; surf.position.set(0,K*SURF,-SURF); scene.add(surf);
+
+/* 고래 뱃속: 붉은 살결의 터널과 갈빗대 아치. 숨 쉬듯 천천히 부풀었다 가라앉습니다 */
+var whaleG=new THREE.Group(); whaleG.visible=false; scene.add(whaleG);
+var lantern=new THREE.PointLight(0xff9a86,1.5,46,1.6); lantern.visible=false; scene.add(lantern);
+var whaleRibs=[], whaleMotes=null;
+try{ (function(){
+  var LEN=300, A=11.5, B=7.2, CY=1.2;
+  whaleG.add(new THREE.AmbientLight(0xff7d72,.85));
+  var top=new THREE.DirectionalLight(0xffc2a8,.38); top.position.set(0,10,4); whaleG.add(top);
+  function ctex(w,h,fn,rx,ry){ var t=canvasTex(w,h,fn); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); t.anisotropy=4; return t; }
+  /* 살결과 핏줄 무늬 */
+  var fleshT=ctex(512,512,function(g,w,h){
+    g.fillStyle='#a8222a'; g.fillRect(0,0,w,h);
+    for(var i=0;i<70;i++){ var x=Math.random()*w, y=Math.random()*h, r=rnd(30,110), gr=g.createRadialGradient(x,y,0,x,y,r); var lite=Math.random()<.5; gr.addColorStop(0,lite?'rgba(255,120,110,.28)':'rgba(70,6,16,.34)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(x-r,y-r,r*2,r*2); }
+    g.lineCap='round';
+    for(var k=0;k<46;k++){
+      var x0=Math.random()*w, y0=Math.random()*h; g.strokeStyle='rgba('+(70+Math.random()*60|0)+',4,18,'+rnd(.25,.55).toFixed(2)+')'; g.lineWidth=rnd(1,3.4);
+      g.beginPath(); g.moveTo(x0,y0); var px=x0, py=y0, a=Math.random()*6.28;
+      for(var j=0;j<7;j++){ a+=rnd(-.7,.7); px+=Math.cos(a)*rnd(18,44); py+=Math.sin(a)*rnd(18,44); g.lineTo(px,py); } g.stroke();
+    }
+    for(var m=0;m<5;m++){ g.strokeStyle='rgba(255,170,150,.10)'; g.lineWidth=rnd(10,26); g.beginPath(); var yy=rnd(0,h); g.moveTo(0,yy); g.bezierCurveTo(w*.3,yy+rnd(-40,40),w*.7,yy+rnd(-40,40),w,yy); g.stroke(); }
+  },6,38);
+  /* 터널: 위는 둥글고 바닥은 납작한 타원 단면, 길이 방향으로 주름이 집니다 */
+  var geo=new THREE.CylinderGeometry(1,1,LEN,56,150,true);
+  var pos=geo.attributes.position, cA=[], idx2=0;
+  for(var vi=0;vi<pos.count;vi++){
+    var x=pos.getX(vi), y=pos.getY(vi), z=pos.getZ(vi);        /* cylinder axis = y */
+    var ang=Math.atan2(z,x), along=y;
+    var wob=1+.03*Math.sin(along*.21+ang*3)+.02*Math.sin(along*.57-ang*5)+.012*Math.sin(along*1.4+ang*9);
+    var ex=Math.cos(ang)*A*wob, ey=Math.sin(ang)*B*wob;
+    if(ey<0) ey*=.5;
+    pos.setXYZ(vi,ex,CY+ey,-(along+LEN/2)+14);                   /* axis -> -z, 입구는 카메라 뒤쪽 z=14 */
+  }
+  geo.computeVertexNormals();
+  var wallMat=new THREE.MeshLambertMaterial({color:col(0xffffff),map:fleshT,emissive:col(0x3a0509),side:THREE.DoubleSide});
+  var tube=new THREE.Mesh(geo,wallMat); tube.frustumCulled=false; whaleG.add(tube);
+  /* 입구 쪽을 막는 살덩이 */
+  var cap=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshLambertMaterial({color:col(0x6a0f18),emissive:col(0x2a0408)}));
+  cap.scale.set(A+1,B+1,1); cap.position.set(0,CY,14); cap.rotation.y=Math.PI; whaleG.add(cap);
+  /* 갈빗대: 벽을 따라 천장을 가로지르는 상아빛 아치 */
+  var ribMat=new THREE.MeshLambertMaterial({color:col(0xf0d9c8),emissive:col(0x4a2a24)});
+  function ribCurve(sc){
+    var pts=[], n=34;
+    for(var i=0;i<=n;i++){ var a=-0.34*Math.PI+i/n*(1.68*Math.PI); var ex=Math.cos(a)*(A-.9)*sc, ey=Math.sin(a)*(B-.9)*sc; if(ey<0) ey*=.5; pts.push(new THREE.Vector3(ex,CY+ey,0)); }
+    return new THREE.CatmullRomCurve3(pts);
+  }
+  var cv0=ribCurve(1);
+  for(var rz=-6; rz<LEN-10; rz+=7.2){
+    var rg=new THREE.TubeGeometry(cv0,40,.5+Math.random()*.12,9,false);
+    var rm=new THREE.Mesh(rg,ribMat); rm.position.z=-rz; rm.rotation.z=0; var rsc=.98+Math.random()*.05; rm.scale.set(rsc,rsc,1); whaleG.add(rm);
+    whaleRibs.push({m:rm,z:-rz,ph:rz*.31});
+    /* 갈비뼈 끝의 마디 */
+    [-1,1].forEach(function(sd){ var kn=new THREE.Mesh(new THREE.SphereGeometry(.78,12,10),ribMat); var ea=sd<0?Math.PI+.34*Math.PI:-.34*Math.PI; var kx=Math.cos(ea)*(A-.9), ky=Math.sin(ea)*(B-.9); if(ky<0) ky*=.5; kn.position.set(kx,CY+ky,-rz); kn.scale.set(1,1.15,1); whaleG.add(kn); });
+  }
+  /* 천장에 늘어진 막과 줄기 */
+  var tendM=new THREE.MeshLambertMaterial({color:col(0xc2333c),emissive:col(0x3a060c)});
+  for(var ti=0;ti<46;ti++){
+    var tz=rnd(14,LEN-20), tx=rnd(-A*.7,A*.7), tl=rnd(1.4,4.2);
+    var tg=new THREE.CylinderGeometry(.04,rnd(.1,.26),tl,7);
+    var tm=new THREE.Mesh(tg,tendM); var ceilY=CY+B*Math.sqrt(Math.max(0,1-(tx/A)*(tx/A)))-.3; tm.position.set(tx,ceilY-tl/2,-tz); whaleG.add(tm);
+  }
+  /* 떠다니는 빛 알갱이 */
+  var mp=new Float32Array(900*3); for(var mi=0;mi<900;mi++){ mp[mi*3]=rnd(-A*.8,A*.8); mp[mi*3+1]=rnd(-3,CY+B*.8); mp[mi*3+2]=-rnd(2,LEN-10); }
+  var mg=new THREE.BufferGeometry(); mg.setAttribute('position',new THREE.BufferAttribute(mp,3));
+  whaleMotes=new THREE.Points(mg,new THREE.PointsMaterial({size:.22,map:glowTex,color:0xffa08c,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));
+  whaleMotes.frustumCulled=false; whaleG.add(whaleMotes);
+})(); }catch(e){ if(window.console) console.warn('whale env',e); }
+function whaleBreath(t,sway){
+  if(!sway||!whaleMotes) return;
+  var b=1+Math.sin(t*.55)*.018;
+  for(var i=0;i<whaleRibs.length;i++){ var r=whaleRibs[i], k=1+Math.sin(t*.55-r.ph*.04)*.02; r.m.scale.set(k,k,1); }
+  whaleMotes.position.y=Math.sin(t*.2)*.25; whaleMotes.position.x=Math.sin(t*.13)*.3;
+}
 /* 동양화 전시실의 바닥. 멀어질수록 안개처럼 흰 배경에 녹아듭니다 */
 var floor=new THREE.Mesh(new THREE.PlaneGeometry(80,520),new THREE.MeshBasicMaterial({color:col(0xe6e3dc)}));
 floor.rotation.x=-Math.PI/2; floor.position.set(0,-2.7,-200); floor.visible=false; scene.add(floor);
@@ -1072,7 +1151,7 @@ function buildWorks(){
   var glow=new THREE.Sprite(new THREE.SpriteMaterial(paper?{map:glowTex,color:0x000000,transparent:true,opacity:.13,depthWrite:false,fog:false}:{map:glowTex,color:z.tint,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
   glow.scale.set(wd*2,h*2,1); glow.position.z=-.3; g.add(glow);
   if(w.kind==='painting'){
-    var thin=w.frame==='thin'; var fm=thin?.08:(paper?.5:.16); var fr=new THREE.Mesh(new THREE.BoxGeometry(wd+fm,h+fm,.09),new THREE.MeshBasicMaterial({color:col(thin?0xf6f6f2:(paper?0xe3dccd:0x0a121a))}));
+    var thin=w.frame==='thin'; var fm=thin?.08:(paper?.5:.16); var fr=new THREE.Mesh(new THREE.BoxGeometry(wd+fm,h+fm,.09),new THREE.MeshBasicMaterial({color:col(thin?0xf6f6f2:(paper?0xe3dccd:(whale?0x2a090c:0x0a121a)))}));
     fr.position.z=-.05; g.add(fr);
     if(paper){
       var box2=function(a,b,c,hex,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),new THREE.MeshBasicMaterial({color:col(hex)})); m.position.z=z; g.add(m); return m; };
@@ -1120,7 +1199,7 @@ function buildDots(){
 
 /* Navigation state */
 var dCur=0, dTar=0, yaw=0, yawT=0, pitch=0, pitchT=0, focusYaw=0, curIdx=-1, entered=false, moved=false, started=false, vis=true;
-var paper=false;
+var paper=false, whale=false;
 var tour={on:false,i:-1,wait:0}, userDrive=false, baseFov=62;
 var keys={up:false,down:false};
 function nextIdx(){ for(var i=0;i<N;i++){ if(stopOf(i)>dTar+.8) return i; } return -1; }
@@ -1242,7 +1321,7 @@ if('IntersectionObserver' in window){
 /* HUD */
 var lastZone=-1, lastDepth='', lastCur=-2;
 function depthText(d){
-  if(paper) return '관람 '+Math.round(clamp(d/(D-8),0,1)*100)+'%';
+  if(paper||whale) return '관람 '+Math.round(clamp(d/(D-8),0,1)*100)+'%';
   if(d<SURF-1.2) return '수심 '+Math.round((SURF-d)*.9)+' m';
   if(d<SURF+1.2) return '해수면';
   var alt=d<128?.3*(d-SURF):12.6*Math.exp((d-128)/12.1);
@@ -1296,14 +1375,15 @@ function frame(now){
   camera.rotation.y=yaw+Math.sin(t*.21)*.012*sway;
   camera.rotation.x=Math.atan(K)+pitch+Math.sin(t*.27)*.008*sway;
 
-  var den=paper?paperEnv():envAt(dCur);
+  var den=paper?paperEnv():(whale?whaleEnv():envAt(dCur));
   scene.background.copy(envC); scene.fog.color.copy(envC); scene.fog.density=den;
+  if(whale){ lantern.position.set(camera.position.x,camera.position.y+.4,camera.position.z-3); lantern.intensity=1.5+(reduce?0:Math.sin(t*1.1)*.28); whaleBreath(t,sway); }
 
   var wBub=1-sstep(80,98,dCur), wPlk=1-sstep(60,84,dCur), wStar=sstep(104,150,dCur);
   var wCloud=sstep(84,96,dCur)*(1-sstep(122,142,dCur)), wMoon=sstep(92,108,dCur)*(1-sstep(150,172,dCur));
   var wNeb=sstep(128,168,dCur), wHex=sstep(124,152,dCur), wRay=sstep(26,48,dCur)*(1-sstep(80,94,dCur)), wSurf=1-sstep(100,118,dCur);
 
-  if(paper){ wBub=0; wPlk=0; wStar=0; wCloud=0; wMoon=0; wNeb=0; wHex=0; wRay=0; wSurf=0; }
+  if(paper||whale){ wBub=0; wPlk=0; wStar=0; wCloud=0; wMoon=0; wNeb=0; wHex=0; wRay=0; wSurf=0; }
   bubbles.mat.opacity=bubbles.base*wBub; bubbles.pts.visible=wBub>.01;
   if(bubbles.pts.visible){
     var bp3=bubbles.pos;
@@ -1343,10 +1423,10 @@ var rebuild3D=function(){
   if(tour.on) setTour(false);
   dCur=0; dTar=0; yaw=0; yawT=0; focusYaw=0; pitch=0; pitchT=0; lastCur=-2; curIdx=-1;
   started=false; moved=false; $('go').textContent='입장하기'; $('hint').classList.remove('on');
-  paper=GALLERIES[gIdx].theme==='paper';
-  K=paper?0:.24; ZONES=paper?PAPER_ZONES:SEA_ZONES; floor.visible=false; hanok.visible=paper;
+  paper=GALLERIES[gIdx].theme==='paper'; whale=GALLERIES[gIdx].theme==='whale';
+  K=(paper||whale)?0:.24; ZONES=paper?PAPER_ZONES:(whale?WHALE_ZONES:SEA_ZONES); floor.visible=false; hanok.visible=paper; whaleG.visible=whale; lantern.visible=whale;
   var far=0; WORKS.forEach(function(w){ if(w.d>far) far=w.d; });
-  D=paper?far+36:246;
+  D=(paper||whale)?far+36:246;
   lastZone=-1; lastDepth='';
   buildZones(); buildWorks(); buildDots();
   clearTimeout(autoT); if(!reduce&&realCount()>0) autoT=setTimeout(function(){ if(!entered){ enter(); setTour(true); } },900);
