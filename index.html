@@ -1011,12 +1011,27 @@ try{ (function(){
     return new THREE.CatmullRomCurve3(pts);
   }
   var cv0=ribCurve(1);
+  var tipGeo=new THREE.ConeGeometry(.62,1.9,12);
   for(var rz=-6; rz<LEN-10; rz+=7.2){
     var rg=new THREE.TubeGeometry(cv0,40,.5+Math.random()*.12,9,false);
     var rm=new THREE.Mesh(rg,ribMat); rm.position.z=-rz; rm.rotation.z=0; var rsc=.98+Math.random()*.05; rm.scale.set(rsc,rsc,1); whaleG.add(rm);
     whaleRibs.push({m:rm,z:-rz,ph:rz*.31});
-    /* 갈비뼈 끝의 마디 */
-    [-1,1].forEach(function(sd){ var kn=new THREE.Mesh(new THREE.SphereGeometry(.78,12,10),ribMat); var ea=sd<0?Math.PI+.34*Math.PI:-.34*Math.PI; var kx=Math.cos(ea)*(A-.9), ky=Math.sin(ea)*(B-.9); if(ky<0) ky*=.5; kn.position.set(kx,CY+ky,-rz); kn.scale.set(1,1.15,1); whaleG.add(kn); });
+    /* 갈비뼈 끝: 바닥을 향해 뾰족하게 가늘어집니다 */
+    [0,1].forEach(function(tt){
+      var ep=cv0.getPoint(tt), tg=cv0.getTangent(tt); if(tt===0) tg.negate();
+      var tip=new THREE.Mesh(tipGeo,ribMat); tip.position.set(ep.x+tg.x*.8,ep.y+tg.y*.8,-rz);
+      tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tg); whaleG.add(tip);
+    });
+  }
+  /* 척추: 아치 한가운데, 천장 중앙을 따라 이어지는 척추뼈 */
+  var discMat=new THREE.MeshLambertMaterial({color:col(0xd98a86),emissive:col(0x4a1214)});
+  var vbG=new THREE.CylinderGeometry(.82,.95,2.5,12), dcG=new THREE.CylinderGeometry(.55,.55,1.1,10), tpG=new THREE.ConeGeometry(.3,2.6,8), spG=new THREE.ConeGeometry(.34,1.5,8);
+  var SY=CY+(B-.9)+.05;
+  for(var vz=-4; vz<LEN-12; vz+=3.6){
+    var vb=new THREE.Mesh(vbG,ribMat); vb.rotation.x=Math.PI/2; vb.scale.set(1,1,.82); vb.position.set(0,SY,-vz); whaleG.add(vb);
+    var dc=new THREE.Mesh(dcG,discMat); dc.rotation.x=Math.PI/2; dc.position.set(0,SY,-vz-1.8); whaleG.add(dc);
+    [-1,1].forEach(function(sd){ var tp=new THREE.Mesh(tpG,ribMat); tp.rotation.z=-sd*(Math.PI/2+.28); tp.position.set(sd*1.7,SY-.25,-vz); whaleG.add(tp); });
+    var sp=new THREE.Mesh(spG,ribMat); sp.rotation.x=Math.PI; sp.position.set(0,SY-1.05,-vz); whaleG.add(sp);
   }
   /* 천장에 늘어진 막과 줄기 */
   var tendM=new THREE.MeshLambertMaterial({color:col(0xc2333c),emissive:col(0x3a060c)});
