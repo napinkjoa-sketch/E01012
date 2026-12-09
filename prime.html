@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소수 별 · Gallery E01012</title>
+<meta name="description" content="떠오르는 공기방울을 터뜨리면 소수가 그림에 찍혀 별자리가 됩니다.">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--bg:#fff;--fg:#101519;--muted:#55616a;--line:#d8dee2;--accent:#0a6577;--mono:ui-monospace,Menlo,Consolas,monospace}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+h1{margin:0 0 6px;font-size:24px}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15px}
+.pl-stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0c1115;line-height:0}
+#pr-cv{display:block;width:100%;touch-action:manipulation}
+.pl-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:rgba(10,12,16,.72);color:#fff;font-size:14px;line-height:1.4;pointer-events:none;transition:opacity .4s}
+.pl-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 2px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.pr-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ws-btn{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font:inherit;font-size:13.5px;color:var(--fg);cursor:pointer}
+.ws-btn:hover{border-color:var(--fg)}
+.back{display:inline-block;margin-top:14px;color:var(--accent);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>소수 별</h1>
+  <p class="lead">그림 앞으로 공기방울이 떠오릅니다. 마우스로 터뜨리면 소수(1과 자기 자신으로만 나누어지는 수)가 하나씩 나타나 그림에 찍혀요. 2, 3, 5, 7… 순서대로 별자리를 만들어 보세요.</p>
+  <div class="pl-stage"><canvas id="pr-cv" aria-label="소수 별: 떠오르는 공기방울을 터뜨리면 소수가 그림에 찍힙니다"></canvas><div class="pl-hint" id="pr-hint">떠오르는 공기방울을 눌러 터뜨려 보세요</div></div>
+  <div class="pl-bar"><span id="pr-count">찾은 소수 0개</span><span class="pr-acts"><button class="ws-btn" id="pr-save" type="button">저장하기</button><button class="ws-btn" id="pr-reset" type="button">다시 시작</button></span></div>
+  <a class="back" href="./">Gallery E01012 홈페이지로 가기 →</a>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('pr-cv'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var IW=1400, IH=1121, S=1;
+var img=new Image(), ready=false;
+var stamp=document.createElement('canvas'); stamp.width=IW; stamp.height=IH; var sg=stamp.getContext('2d');
+img.onload=function(){ ready=true; fit(); kick(); };
+img.onerror=function(){ $('pr-hint').textContent='작품 이미지를 불러오지 못했어요'; };
+img.src='img/prime.jpg'; try{ document.fonts.load('300 40px "IBM Plex Mono"'); }catch(e){}
+var bubbles=[], drops=[], pops=[], found=0, nextN=1, vis=false, raf=0, last=0, spawnT=0, mouse={x:-999,y:-999}, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function isPrime(n){ if(n<2) return false; for(var i=2;i*i<=n;i++) if(n%i===0) return false; return true; }
+function nextPrime(){ nextN++; while(!isPrime(nextN)) nextN++; return nextN; }
+var COLS=['#fff6d8','#bff3ff','#ffd9a0','#ffe2f4','#d9ffc9'];
+function fit(){ var w=cv.parentElement.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2); cv.style.height=(w*IH/IW)+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(w*IH/IW*dpr); S=cv.width/IW; }
+if(window.ResizeObserver) new ResizeObserver(function(){ fit(); }).observe(cv.parentElement); else window.addEventListener('resize',fit);
+function kick(){ if(!raf&&vis&&ready) raf=requestAnimationFrame(loop); }
+function spawn(){ if(bubbles.length>=15) return; var r=20+Math.random()*30; bubbles.push({x:r+Math.random()*(IW-2*r),y:IH+r,r:r,vy:46+Math.random()*60,ph:Math.random()*6.28,w:.7+Math.random()*1.2,t:0}); }
+function stampNum(n,x,y,size,col,rot){ sg.save(); sg.translate(x,y); sg.rotate(rot); sg.font='300 '+size+'px "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace'; sg.textAlign='center'; sg.textBaseline='middle';
+  sg.lineJoin='round'; sg.lineWidth=Math.max(2,size*.09); sg.strokeStyle='rgba(6,8,20,.72)'; sg.strokeText(n,0,0);
+  sg.shadowColor=col; sg.shadowBlur=size*.45; sg.fillStyle=col; sg.fillText(n,0,0); sg.restore(); }
+function pop(b){
+  var n=nextPrime(); found++;
+  var size=26+Math.random()*26+Math.min(12,String(n).length*3), x=Math.max(size,Math.min(IW-size,b.x)), y=Math.max(size,Math.min(IH-size,b.y));
+  pops.push({n:n,x:x,y:y,size:size,col:COLS[(Math.random()*COLS.length)|0],rot:(Math.random()-.5)*.5,t:0});
+  for(var i=0;i<16;i++){ var a=Math.random()*6.28,s=60+Math.random()*180; drops.push({x:b.x,y:b.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,r:2+Math.random()*4,t:0,life:.6+Math.random()*.5}); }
+  $('pr-count').textContent='찾은 소수 '+found+'개 · 가장 큰 소수 '+n;
+  $('pr-hint').style.opacity='0';
+}
+function hit(x,y){ for(var i=bubbles.length-1;i>=0;i--){ var b=bubbles[i]; if(Math.hypot(x-b.x,y-b.y)<=b.r+8){ bubbles.splice(i,1); pop(b); return true; } } return false; }
+function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*IW,y:(e.clientY-r.top)/r.height*IH}; }
+cv.addEventListener('pointermove',function(e){ var p=pos(e); mouse.x=p.x; mouse.y=p.y; var over=false; for(var i=0;i<bubbles.length;i++) if(Math.hypot(p.x-bubbles[i].x,p.y-bubbles[i].y)<=bubbles[i].r+8) over=true; cv.style.cursor=over?'pointer':'default'; });
+cv.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-999; });
+cv.addEventListener('pointerdown',function(e){ var p=pos(e); mouse.x=p.x; mouse.y=p.y; hit(p.x,p.y); });
+$('pr-reset').addEventListener('click',function(){ sg.clearRect(0,0,IW,IH); found=0; nextN=1; bubbles.length=0; pops.length=0; drops.length=0; $('pr-count').textContent='찾은 소수 0개'; $('pr-hint').style.opacity='1'; });
+$('pr-save').addEventListener('click',function(){ if(!ready) return; var oc=document.createElement('canvas'); oc.width=IW; oc.height=IH; var og=oc.getContext('2d'); og.drawImage(img,0,0,IW,IH); og.drawImage(stamp,0,0);
+  try{ oc.toBlob(function(bl){ if(!bl) return; var u=URL.createObjectURL(bl), el=document.createElement('a'); el.href=u; el.download='prime-universe.png'; document.body.appendChild(el); el.click(); el.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); },'image/png'); }catch(e){} });
+function bubbleDraw(b,hov){
+  var x=b.x*S,y=b.y*S,r=b.r*S*(hov?1.1:1);
+  var g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r); g.addColorStop(0,'rgba(255,255,255,.34)'); g.addColorStop(.7,'rgba(190,230,255,.12)'); g.addColorStop(1,'rgba(255,255,255,.3)');
+  ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fillStyle=g; ctx.fill(); ctx.lineWidth=Math.max(1.5,r*.07); ctx.strokeStyle=hov?'rgba(255,255,255,1)':'rgba(255,255,255,.85)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,r*.74,3.6,4.9); ctx.lineWidth=Math.max(1.2,r*.07); ctx.strokeStyle='rgba(255,255,255,.8)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x-r*.38,y-r*.4,Math.max(1.2,r*.1),0,6.2832); ctx.fillStyle='rgba(255,255,255,.95)'; ctx.fill();
+  ctx.font='600 '+Math.round(r*.7)+'px "IBM Plex Mono",ui-monospace,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='rgba(255,255,255,.55)'; ctx.fillText('?',x,y+r*.05);
+}
+function loop(now){
+  raf=0; if(!vis||!ready) return; var t=now/1000, dt=Math.min(.05,last?t-last:.016); last=t;
+  spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=reduce?1.6:.7+Math.random()*.8; }
+  for(var i=bubbles.length-1;i>=0;i--){ var b=bubbles[i]; b.t+=dt; b.y-=b.vy*dt; b.x+=Math.sin(b.t*b.w+b.ph)*22*dt; if(b.y<-b.r-10) bubbles.splice(i,1); }
+  for(var j=drops.length-1;j>=0;j--){ var d=drops[j]; d.t+=dt; if(d.t>d.life){ drops.splice(j,1); continue; } d.vy+=240*dt; d.x+=d.vx*dt; d.y+=d.vy*dt; }
+  for(var k=pops.length-1;k>=0;k--){ var p=pops[k]; p.t+=dt; if(p.t>.55){ stampNum(p.n,p.x,p.y,p.size,p.col,p.rot); pops.splice(k,1); } }
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height); ctx.drawImage(stamp,0,0,cv.width,cv.height);
+  pops.forEach(function(p){ var u=p.t/.55, e=1-Math.pow(1-u,3), sc=.4+e*(1+.35*Math.sin(u*3.14)), al=Math.min(1,u*3);
+    ctx.save(); ctx.globalAlpha=al; ctx.translate(p.x*S,p.y*S); ctx.rotate(p.rot); ctx.scale(S*sc,S*sc); ctx.font='300 '+p.size+'px "IBM Plex Mono",ui-monospace,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineJoin='round'; ctx.lineWidth=Math.max(2,p.size*.09); ctx.strokeStyle='rgba(6,8,20,.72)'; ctx.strokeText(p.n,0,0); ctx.shadowColor=p.col; ctx.shadowBlur=p.size*.9; ctx.fillStyle=p.col; ctx.fillText(p.n,0,0); ctx.restore();
+    ctx.beginPath(); ctx.arc(p.x*S,p.y*S,(20+u*70)*S,0,6.2832); ctx.strokeStyle='rgba(255,255,255,'+(.8*(1-u))+')'; ctx.lineWidth=2.5*S; ctx.stroke(); });
+  bubbles.forEach(function(b){ bubbleDraw(b,Math.hypot(mouse.x-b.x,mouse.y-b.y)<=b.r+8); });
+  drops.forEach(function(d){ ctx.globalAlpha=Math.max(0,1-d.t/d.life); ctx.beginPath(); ctx.arc(d.x*S,d.y*S,d.r*S,0,6.2832); ctx.fillStyle='rgba(235,250,255,.9)'; ctx.fill(); ctx.globalAlpha=1; });
+  raf=requestAnimationFrame(loop);
+}
+vis=true; document.addEventListener('visibilitychange',function(){ vis=!document.hidden; last=0; kick(); });
+})();
+</script>
+</body>
+</html>
