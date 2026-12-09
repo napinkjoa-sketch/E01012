@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네잎클로버 찾기 · Gallery E01012</title>
+<meta name="description" content="「행복한 바람」 속 수많은 클로버 사이에 숨은 네잎클로버 15개를 찾아보세요.">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--bg:#fff;--fg:#101519;--muted:#55616a;--line:#d8dee2;--accent:#0a6577;--mono:ui-monospace,Menlo,Consolas,monospace}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+h1{margin:0 0 6px;font-size:24px}
+.lead{margin:0 0 4px;color:var(--muted);font-size:15px}
+.meta{margin:0 0 16px;color:var(--muted);font-size:13px}
+.pl-stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0c1115;line-height:0}
+#cl-cv{display:block;width:100%;cursor:crosshair;touch-action:manipulation}
+.pl-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:rgba(10,12,16,.72);color:#fff;font-size:14px;line-height:1.4;pointer-events:none;transition:opacity .4s}
+.pl-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 2px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.pr-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ws-btn{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font:inherit;font-size:13.5px;color:var(--fg);cursor:pointer}
+.ws-btn:hover{border-color:var(--fg)}
+.back{display:inline-block;margin-top:14px;color:var(--accent);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>네잎클로버 찾기</h1>
+  <p class="lead">「행복한 바람」 속 수많은 클로버는 행복을 뜻합니다. 그 사이에 네잎클로버가 행운을 품고 숨어 있어요. 행운을 찾아보세요.</p>
+  <p class="meta">행복한 바람 · 116×91cm · Acrylic on canvas · 2021</p>
+  <div class="pl-stage"><canvas id="cl-cv" aria-label="네잎클로버 찾기: 수많은 클로버 사이에 숨은 네잎클로버를 눌러 찾습니다"></canvas><div class="pl-hint" id="cl-hint">네잎클로버가 숨어 있어요</div></div>
+  <div class="pl-bar"><span id="cl-count">찾은 네잎클로버 0 / 15</span><span class="pr-acts"><button class="ws-btn" id="cl-hintbtn" type="button">힌트 보기</button><button class="ws-btn" id="cl-reset" type="button">다시 시작</button></span></div>
+  <a class="back" href="./">Gallery E01012 홈페이지로 가기 →</a>
+</div>
+<script>
+(function(){
+var PTS=[[0.2469,0.3383,0.977],[0.4778,0.3401,1.012],[0.1095,0.3802,1.169],[0.3669,0.378,0.279],[0.6159,0.4162,0.122],[0.9859,0.4408,0.768],[0.6553,0.501,0.279],[0.848,0.6296,0.663],[0.9513,0.7096,1.169],[0.9701,0.8752,0.052],[0.1422,0.4663,0.52],[0.3981,0.5704,0.9],[0.5737,0.4387,0.15],[0.8495,0.711,0.7],[0.8932,0.4495,1.05]];
+var IW=1400, IH=1080;
+var $=function(i){return document.getElementById(i)};
+var cv=$('cl-cv'); if(!cv) return;
+var ctx=cv.getContext('2d');
+var img=new Image(), ready=false, S=1;
+img.onload=function(){ ready=true; fit(); kick(); };
+img.onerror=function(){ $('cl-hint').textContent='작품 이미지를 불러오지 못했어요'; };
+img.src='img/wind.jpg';
+var found=PTS.map(function(){ return -1; }), misses=[], hint=null, vis=false, raf=0, last=0, HIT=44;
+function fit(){ var w=cv.parentElement.clientWidth||600, dpr=Math.min(window.devicePixelRatio||1,2); cv.style.height=(w*IH/IW)+'px'; cv.width=Math.round(w*dpr); cv.height=Math.round(w*IH/IW*dpr); S=cv.width/IW; }
+if(window.ResizeObserver) new ResizeObserver(fit).observe(cv.parentElement); else window.addEventListener('resize',fit);
+function kick(){ if(!raf&&vis&&ready) raf=requestAnimationFrame(loop); }
+function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*IW,y:(e.clientY-r.top)/r.height*IH}; }
+function count(){ return found.filter(function(t){ return t>=0; }).length; }
+function status(){ var n=count(); $('cl-count').textContent='찾은 네잎클로버 '+n+' / '+PTS.length; if(n===PTS.length) $('cl-hint').textContent='행운을 모두 찾았어요!'; if(n===PTS.length){ $('cl-hint').style.opacity='1'; } }
+cv.addEventListener('pointerdown',function(e){
+  var p=pos(e), best=-1, bd=1e9;
+  PTS.forEach(function(q,i){ if(found[i]>=0) return; var d=Math.hypot(p.x-q[0]*IW,p.y-q[1]*IH); if(d<HIT&&d<bd){ bd=d; best=i; } });
+  var now=performance.now()/1000;
+  if(best>=0){ found[best]=now; hint=null; $('cl-hint').style.opacity='0'; status(); }
+  else misses.push({x:p.x,y:p.y,t:now});
+  kick();
+});
+$('cl-hintbtn').addEventListener('click',function(){ var rest=[]; PTS.forEach(function(q,i){ if(found[i]<0) rest.push(i); }); if(!rest.length) return; hint={i:rest[(Math.random()*rest.length)|0],t:performance.now()/1000}; kick(); });
+$('cl-reset').addEventListener('click',function(){ found=PTS.map(function(){ return -1; }); misses=[]; hint=null; $('cl-hint').textContent='네잎클로버 '+PTS.length+'개가 숨어 있어요'; $('cl-hint').style.opacity='1'; status(); kick(); });
+function leafPath(L,w){ ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(L*.1,-w*1.1,L*.9,-w*1.45,L,-w*.28); ctx.lineTo(L*.9,0); ctx.lineTo(L,w*.28); ctx.bezierCurveTo(L*.9,w*1.45,L*.1,w*1.1,0,0); ctx.closePath(); }
+function clover(q,t0,now){
+  var u=Math.min(1,(now-t0)/.7), e=1-Math.pow(1-u,3), sc=.3+e*(1+.18*Math.sin(u*3.14)), al=Math.min(1,u*1.6);
+  ctx.save(); ctx.translate(q[0]*IW*S,q[1]*IH*S); ctx.scale(S*sc,S*sc); ctx.rotate(q[2]+(1-e)*.9);
+  ctx.globalAlpha=al;
+  for(var j=0;j<4;j++){ ctx.save(); ctx.rotate(j*Math.PI/2); leafPath(33,16);
+    ctx.fillStyle='rgba(70,200,105,.52)'; ctx.fill(); ctx.lineWidth=1.4; ctx.strokeStyle='rgba(205,255,215,.9)'; ctx.stroke(); ctx.restore(); }
+  var gl=ctx.createRadialGradient(0,0,0,0,0,44); gl.addColorStop(0,'rgba(190,255,200,'+(.5*(1-u)+.12)+')'); gl.addColorStop(1,'rgba(190,255,200,0)'); ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(0,0,44,0,6.2832); ctx.fill();
+  ctx.restore();
+}
+function loop(now){
+  raf=0; if(!vis||!ready) return; var t=now/1000;
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height);
+  var tn=performance.now()/1000, active=false;
+  PTS.forEach(function(q,i){ if(found[i]>=0){ clover(q,found[i],tn); if(tn-found[i]<1) active=true; } });
+  misses=misses.filter(function(m){ return tn-m.t<.6; });
+  misses.forEach(function(m){ var u=(tn-m.t)/.6; ctx.beginPath(); ctx.arc(m.x*S,m.y*S,(8+u*26)*S,0,6.2832); ctx.strokeStyle='rgba(255,255,255,'+(.7*(1-u))+')'; ctx.lineWidth=2*S; ctx.stroke(); active=true; });
+  if(hint){ var u=(tn-hint.t); if(u>3.5||found[hint.i]>=0) hint=null; else { var q=PTS[hint.i], r=(70-Math.abs(((u*1.6)%1)*60))*1; ctx.beginPath(); ctx.arc(q[0]*IW*S,q[1]*IH*S,(30+((u*1.4)%1)*60)*S,0,6.2832); ctx.strokeStyle='rgba(255,236,150,'+(.9*(1-((u*1.4)%1)))+')'; ctx.lineWidth=3*S; ctx.stroke(); active=true; } }
+  if(active) raf=requestAnimationFrame(loop);
+}
+vis=true; document.addEventListener('visibilitychange',function(){ vis=!document.hidden; kick(); });
+status(); $('cl-hint').textContent='네잎클로버 '+PTS.length+'개가 숨어 있어요';
+})();
+</script>
+</body>
+</html>
